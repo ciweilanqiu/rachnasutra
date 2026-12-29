@@ -4,9 +4,13 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### How does it compare with other tools?
+
+We run it next to axe-core, Lighthouse and Pa11y on the same test pages and publish the scores. RachnaSutra reads your source files and needs no running page. More: [comparison](30-comparison.md).
+
 ### How accurate are the checks?
 
-We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. axe-core scores higher on the same pages. More: [benchmarks](16-validation-and-benchmarks.md#current-benchmark).
+We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. We also show how axe-core does on the same pages. More: [benchmarks](16-validation-and-benchmarks.md#current-benchmark).
 
 ### Does it work on a Mac?
 

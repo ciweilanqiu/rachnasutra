@@ -38,6 +38,8 @@ jobs:
       - run: npm ci
       - name: Report changes in the published ACT cases
         run: node scripts/lib/report.mjs act-cases bench/fetch-cases.mjs
+      - name: Report newer competitor releases
+        run: node scripts/lib/report.mjs competitors bench/competitor-versions.mjs
       - name: GitHub App token
         id: app
         if: vars.AUTOMATION_APP_CLIENT_ID != ''
@@ -56,5 +58,7 @@ jobs:
         if: always()
         with:
           name: bench-results
-          path: bench/results.*
+          path: |
+            bench/results.*
+            bench/comparison.json
           if-no-files-found: error

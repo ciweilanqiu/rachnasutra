@@ -130,7 +130,9 @@
     "security:settings": "node scripts/security-settings.mjs",
     "check:delivery": "node scripts/check-delivery-rules.mjs",
     "bench": "npm run build && node bench/run.mjs",
-    "check:bench": "node scripts/check-bench.mjs"
+    "check:bench": "node scripts/check-bench.mjs",
+    "compare": "npm run build && node bench/compare.mjs",
+    "check:compare": "node scripts/check-compare.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

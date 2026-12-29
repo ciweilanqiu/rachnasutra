@@ -37,6 +37,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | `owners` export | implemented | CODEOWNERS grouping. Markdown, CSV and a GitHub issue list on disk |
 | Node API and `migrate` | implemented | `audit`, `planFixes`, `verify`. Config schema pointer |
 | `import` of pa11y, axe and Lighthouse JSON | implemented | Local JSON only. Script configs are not run. Addresses are not opened. Known rule ids map to RS rules. Other ids stay in the note. |
+| Tool comparison | implemented | `npm run compare` measures axe-core, Lighthouse and Pa11y on shared ACT cases into `bench/comparison.json`. Hosted and design tools are listed only |
 | Planted benchmark corpus | implemented | Three local pages. 2026-12-14 live run: RachnaSutra, axe-core 4.10.3, Lighthouse 13.6.0 and Pa11y 9.0.0 each caught all three planted checks. Not the ACT score. |
 | `acr` draft report | implemented | `acr.md` and `acr.html`. Supports only after a named sign-off. Not a legal conformance claim |
 | Doctor lines for browser and visual | implemented | Printed as NOTE, not OK. Exit code stays 0 |

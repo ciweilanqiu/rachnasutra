@@ -84,13 +84,13 @@ ${this.parts.join('\n')}
   }
 }
 
-export function barChart({ title, desc, heading, sub, rows, series, max = 100, width = 1040, labelW = 330, unit = '%' }) {
+export function barChart({ title, desc, heading, sub, rows, series, max = 100, width = 1040, labelW = 330, unit = '%', ticks = [0, 25, 50, 75, 100] }) {
   const rowH = 20 + series.length * 18;
   const h = 130 + rows.length * rowH;
   const s = new Svg(width, h, title, desc);
   s.heading(heading, sub);
   const x0 = labelW + 24; const x1 = width - 90; const span = x1 - x0;
-  [0, 25, 50, 75, 100].forEach((t) => {
+  ticks.forEach((t) => {
     const x = x0 + (t / max) * span;
     s.line(x, 90, x, h - 44);
     s.text(x, h - 26, `${t}${unit}`, 'ax', 'middle');

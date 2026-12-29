@@ -1,7 +1,11 @@
 [
   {
+    "question": "How does it compare with other tools?",
+    "answer": "We run it next to axe-core, Lighthouse and Pa11y on the same test pages and publish the scores. RachnaSutra reads your source files and needs no running page. More: [comparison](https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html)."
+  },
+  {
     "question": "How accurate are the checks?",
-    "answer": "We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. axe-core scores higher on the same pages. More: [benchmarks](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html#current-benchmark)."
+    "answer": "We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. We also show how axe-core does on the same pages. More: [benchmarks](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html#current-benchmark)."
   },
   {
     "question": "Does it work on a Mac?",

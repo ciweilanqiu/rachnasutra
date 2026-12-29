@@ -159,6 +159,47 @@ Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fd
 
 Run `npm run bench` to measure again. Details: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
 
+### Compare
+
+<!-- gen:compare -->
+Measured on version 0.21.0, 2026-12-30, commit 073277829b26eaef6e57ec30bdba6e39a6210033, on 120 shared W3C ACT cases from 8 ACT rules. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/comparison.json).
+
+| Tool | Precision | Recall | Reads | Needs a running page | Needs network | Runtime dependencies | Install size | Output formats |
+|---|---|---|---|---|---|---|---|---|
+| RachnaSutra 0.21.0 | 76% | 80% | 25 source file types | no | no | 0 | 1,578,306 bytes | json, md, sarif, html, junit, gitlab, checkstyle, rdjson, csv, summary, pr-comment |
+| axe-core 4.14.1 | 93% | 86% | rendered DOM | yes | no | 0 | 3,437,349 bytes | json |
+| Lighthouse 13.9.1 | 93% | 86% | rendered page | yes | no | 19 | 84,509,560 bytes | json, html, csv |
+| Pa11y 10.0.0 | 58% | 84% | rendered page | yes | no | 9 | 33,234,344 bytes | cli, csv, html, json, tsv |
+| AccessLint | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| WAVE | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Deslint | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+| Rams | not measured | not measured | not measured | not measured | not measured | not measured | not measured | not measured |
+
+<img src="https://shahvatsalofficial.github.io/rachnasutra/diagrams/chart-compare.svg" alt="Precision and recall of each measured tool" width="800">
+
+#### Where others are better
+
+- axe-core has better precision: 93% against 76% for RachnaSutra.
+- axe-core has better recall: 86% against 80% for RachnaSutra.
+- Lighthouse has better precision: 93% against 76% for RachnaSutra.
+- Lighthouse has better recall: 86% against 80% for RachnaSutra.
+- Pa11y has better recall: 84% against 80% for RachnaSutra.
+
+#### Where we are better
+
+- Better install size than axe-core: 1.6 MB against 3.4 MB.
+- Better runtime dependencies than Lighthouse: 0 against 19.
+- Better install size than Lighthouse: 1.6 MB against 84.5 MB.
+- Better precision than Pa11y: 76% against 58%.
+- Better runtime dependencies than Pa11y: 0 against 9.
+- Better install size than Pa11y: 1.6 MB against 33.2 MB.
+- Better output formats than Pa11y: 11 against 5.
+<!-- /gen:compare -->
+
+Details: [Honest comparison](documents/rachnasutra/30-comparison.md).
+
+### Limits
+
 What is **not** proven: the skills have not yet been verified inside live AI IDEs ([protocol and status](documents/rachnasutra/17-host-smoke-tests.md)); manual labelling of findings was done by the author with AI assistance, not independently; screen-reader and keyboard testing are still manual. Browser mode calls axe-core; it does not replace the static comparison above. Full discussion: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
 
 Example output:
@@ -293,9 +334,16 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
 <details>
+<summary>How does it compare with other tools?</summary>
+
+We run it next to axe-core, Lighthouse and Pa11y on the same test pages and publish the scores. RachnaSutra reads your source files and needs no running page. More: [comparison](documents/rachnasutra/30-comparison.md).
+
+</details>
+
+<details>
 <summary>How accurate are the checks?</summary>
 
-We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. axe-core scores higher on the same pages. More: [benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md#current-benchmark).
+We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. We also show how axe-core does on the same pages. More: [benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md#current-benchmark).
 
 </details>
 

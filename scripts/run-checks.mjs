@@ -3,7 +3,7 @@
 // Runs every offline repository check. CI runs this on Windows and Linux.
 import { main, node, npm, readJson } from './lib/check.mjs';
 
-export const CHECKS = ['check:repo-settings', 'check:delivery', 'check:bench'];
+export const CHECKS = ['check:repo-settings', 'check:delivery', 'check:bench', 'check:compare'];
 
 export function runAll(names, scripts, run) {
   const errors = [];
