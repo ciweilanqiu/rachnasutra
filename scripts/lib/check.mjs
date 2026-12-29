@@ -21,7 +21,9 @@ export const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 export function write(rel, text, root = ROOT) {
   const file = at(rel, root);
   mkdirSync(path.dirname(file), { recursive: true });
-  if (existsSync(file) && readFileSync(file, 'utf8') === text) return false;
+  let before = null;
+  try { before = readFileSync(file, 'utf8'); } catch { /* new file */ }
+  if (before === text) return false;
   writeFileSync(file, text);
   return true;
 }

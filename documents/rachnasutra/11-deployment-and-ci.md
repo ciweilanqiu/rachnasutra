@@ -187,6 +187,10 @@ Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests o
 
 The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
 
+## Safety net
+
+`.github/workflows/safety-net.yml` runs every three hours and after each `ci-gate` on `main`. It starts checks for a `main` commit that has none, opens one `main-red` issue when `ci-gate` fails and closes it when `main` is green. Only a bot merge is reverted, through a pull request that must pass `ci-gate`. A monthly repo health issue lists waiting updates and failed scheduled runs. The manual path is in [CONTRIBUTING](../../CONTRIBUTING.md#manual-path).
+
 ## Checks on this repository
 
 | Workflow | Runs on | What fails it |

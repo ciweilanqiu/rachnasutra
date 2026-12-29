@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### What happens if the main branch breaks?
+
+One issue is opened and nothing is released. If a bot made the change, a pull request undoes it once the checks pass. The issue closes when the branch is green again. More: [safety net](11-deployment-and-ci.md#safety-net).
+
 ### How does a new version reach npm?
 
 When the version number goes up on the main branch, the build runs every check. If all pass, a workflow makes the release and sends it to npm. A last step installs it and checks that it works. More: [how a release happens](11-deployment-and-ci.md#how-a-release-happens).

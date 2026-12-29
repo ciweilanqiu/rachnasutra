@@ -232,7 +232,8 @@ test('CLI: exit codes, json, not-available honesty, usage errors', async () => {
   const v = cli('visual', 'baseline');
   assert.equal(v.status, 3);
   assert.match(v.stdout, /Nothing was rendered/i);
-  assert.equal(cli('audit', '--mode', 'browser').status, 3);
+  const b = cli('audit', '--mode', 'browser');
+  assert.equal(b.status, 3, `${b.stdout}${b.stderr}`);
   assert.equal(cli('bogus').status, 2);
   assert.equal(cli('skills', 'install').status, 2);
   assert.equal(cli('accessibility', BROKEN, '--json').status, 0);

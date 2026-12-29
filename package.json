@@ -120,7 +120,9 @@
     "check:browser": "node scripts/check-browser.mjs",
     "check:repo-settings": "node scripts/check-repo-settings.mjs --files-only",
     "ruleset:apply": "node scripts/apply-ruleset.mjs",
-    "release:decision": "node scripts/release-decision.mjs"
+    "release:decision": "node scripts/release-decision.mjs",
+    "manual": "node scripts/manual-path.mjs",
+    "safety-net": "node scripts/safety-net.mjs --dry-run"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

@@ -46,3 +46,16 @@ Add an entry to `HOSTS` in `src/adapters.ts`, cite the vendor documentation, mar
 ## Pull requests
 
 Describe what changed and how it was verified. Do not commit real secrets or personal data. Do not make marketing claims (compliance, coverage, speed-ups) without evidence.
+
+## Manual path
+
+Automation handles merges, reverts, reruns and releases, and each one still works by hand. `npm run manual` prints the commands. Add `--run` to run them.
+
+| Task | GitHub UI | Command |
+|---|---|---|
+| Merge | **Squash and merge** on the pull request | `npm run manual -- merge 42` |
+| Revert | **Revert** on the merged pull request | `npm run manual -- revert 0123abc` |
+| Rerun | **Re-run failed jobs** on the run | `npm run manual -- rerun 123456` |
+| Release | **Actions → Publish → Run workflow** on `main` | `npm run manual -- release` |
+
+The safety net (`.github/workflows/safety-net.yml`) starts missing checks on `main`, opens one `main-red` issue when `ci-gate` fails, and opens a revert pull request only for a bot merge. Opening that pull request needs the GitHub App described under dependency updates.

@@ -231,7 +231,7 @@ jobs:
 
   after-gate:
     needs: ci-gate
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login == 'dependabot[bot]'
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.user.login == 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -250,4 +250,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          GATE_RESULT: ${{ needs.ci-gate.result }}
         run: node scripts/after-gate.mjs

@@ -250,6 +250,8 @@ Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests o
 
 The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
 
+A safety net starts missing checks on `main`, opens one issue when `main` is red and reverts only a bad bot merge. The manual path is in [CONTRIBUTING](CONTRIBUTING.md#manual-path).
+
 ## How a release happens
 
 A release starts when a change that raises the version in `package.json` is merged to `main`. Once `ci-gate` passes for that commit, the release workflow creates the `vX.Y.Z` tag and the GitHub release from `CHANGELOG.md`, then starts `publish.yml`.
@@ -261,6 +263,13 @@ Before anything is published, `scripts/release-decision.mjs` checks that the com
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>What happens if the main branch breaks?</summary>
+
+One issue is opened and nothing is released. If a bot made the change, a pull request undoes it once the checks pass. The issue closes when the branch is green again. More: [safety net](documents/rachnasutra/11-deployment-and-ci.md#safety-net).
+
+</details>
 
 <details>
 <summary>How does a new version reach npm?</summary>
