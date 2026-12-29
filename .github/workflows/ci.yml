@@ -66,3 +66,48 @@ jobs:
           npm install --no-audit --no-fund "$RUNNER_TEMP"/rachnasutra-*.tgz
           npx --no-install rachnasutra verify
           npx --no-install rachnasutra --version
+
+  action-consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Pack the release for an offline install
+        run: node scripts/action-consumer.mjs prepare
+      - name: Run the Action on a clean project
+        id: clean
+        uses: ./action
+        with:
+          path: consumer/clean
+      - name: Keep the clean report
+        env:
+          CLEAN_SARIF: ${{ steps.clean.outputs.sarif-path }}
+        run: node scripts/action-consumer.mjs keep
+      - name: Run the Action on a broken project
+        id: broken
+        continue-on-error: true
+        uses: ./action
+        with:
+          path: consumer/broken
+      - name: Check the Action outputs
+        env:
+          CLEAN_CODE: ${{ steps.clean.outputs.exit-code }}
+          CLEAN_SARIF: ${{ steps.clean.outputs.sarif-path }}
+          BROKEN_CODE: ${{ steps.broken.outputs.exit-code }}
+          BROKEN_SARIF: ${{ steps.broken.outputs.sarif-path }}
+        run: node scripts/action-consumer.mjs verify
+      - name: Run the documented example outside the repository
+        run: npm run check:action

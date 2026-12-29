@@ -3,6 +3,9 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseFaq, withFaq, faqJson } from './faq.mjs';
+import { generate } from './gen-docs.mjs';
+
+await generate();
 
 const root = path.resolve(import.meta.dirname, '..');
 const srcDir = path.join(root, 'documents', 'rachnasutra');
@@ -46,7 +49,7 @@ function figureHtml(src, alt, cap) {
 }
 
 function convert(md) {
-  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const lines = md.replace(/\r\n/g, '\n').replace(/^<!-- \/?gen:[\w-]+ -->$/gm, '').split('\n');
   const out = [];
   const toc = [];
   let i = 0;
@@ -170,7 +173,7 @@ const GROUPS = [
 ];
 const files = readdirSync(srcDir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
 const loaded = files.map((f) => {
-  const md = readFileSync(path.join(srcDir, f), 'utf8');
+  const md = readFileSync(path.join(srcDir, f), 'utf8').replace(/\r\n/g, '\n').replace(/^<!-- \/?gen:[\w-]+ -->\n/gm, '');
   const title = /^#\s+(.*)$/m.exec(md)?.[1].replace(/`/g, '') ?? f;
   const desc = (md.split('\n').find((l) => l.trim() && !l.startsWith('#') && !l.startsWith('>') && !l.startsWith('|') && !l.startsWith('-') && !l.startsWith('!')) ?? '').replace(/[*`[\]]/g, '').replace(/\(([^)]+)\)/g, '').slice(0, 200);
   const { html, toc } = convert(f.startsWith('14-') ? faqDetails(md) : md);

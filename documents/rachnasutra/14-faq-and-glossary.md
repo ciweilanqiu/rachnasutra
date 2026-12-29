@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### Is there a GitHub Action?
+
+Yes. Add one step to a workflow in your own project. It installs a fixed release, checks your code and writes a report file. More: [GitHub Action](11-deployment-and-ci.md#github-action).
+
 ### Does the docs site track me?
 
 Only if you allow analytics. The docs site can count which pages people open. The command-line tool never tracks you. You can say no, or change later under Cookie settings. More: [privacy](../../PRIVACY.md).

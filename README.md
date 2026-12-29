@@ -182,6 +182,43 @@ The full documentation set is live at <https://shahvatsalofficial.github.io/rach
 
 Fails the job on confirmed high or critical findings. A scan that stopped at a limit, could not read a file or found nothing to scan does not pass (`--allow-partial`, `--allow-empty`). See [Deployment and CI](documents/rachnasutra/11-deployment-and-ci.md) for regression-only gating.
 
+### GitHub Action
+
+Copy this into `.github/workflows/ui-audit.yml` in any project. Inputs are `fail-on`, `path` and `version`. Outputs are `sarif-path` and `exit-code`. Details: [Action README](action/README.md).
+
+<!-- gen:action-example -->
+```yaml
+name: UI audit
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  rachnasutra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: RachnaSutra
+        id: rachnasutra
+        uses: shahvatsalofficial/rachnasutra/action@v0.21.0
+        with:
+          fail-on: confirmed-critical
+          path: .
+          version: 0.21.0
+      - name: Upload findings
+        if: always() && steps.rachnasutra.outputs.sarif-path && github.event.pull_request.head.repo.fork != true
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ steps.rachnasutra.outputs.sarif-path }}
+          category: rachnasutra
+```
+<!-- /gen:action-example -->
+
 ### One shared workflow, one pull request comment
 
 Skip the 40 lines. Call the shared workflow. It audits on your runner, posts **one** comment on the pull request and edits that same comment on every push (no spam). On a pull request from a fork the token is read-only, so there is no comment and the result is in the job summary.
@@ -212,6 +249,13 @@ Each rule shows its WCAG tag and a link to its page. The job needs `security-eve
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>Is there a GitHub Action?</summary>
+
+Yes. Add one step to a workflow in your own project. It installs a fixed release, checks your code and writes a report file. More: [GitHub Action](documents/rachnasutra/11-deployment-and-ci.md#github-action).
+
+</details>
 
 <details>
 <summary>Does the docs site track me?</summary>

@@ -1,6 +1,6 @@
 {
   "name": "rachnasutra",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "RachnaSutra AI: open-source UI/UX design, accessibility and responsive audit agent skills for Claude Code, Cursor, Codex, Copilot and Gemini CLI, plus an evidence-first, keyless CLI.",
   "keywords": [
     "ui-ux",
@@ -113,7 +113,8 @@
     "prepare": "npm run build",
     "prepublishOnly": "npm test && npm run verify",
     "diagrams": "npm run build && node scripts/gen-diagrams.mjs",
-    "images": "node scripts/capture-images.mjs"
+    "images": "node scripts/capture-images.mjs",
+    "check:action": "node scripts/check-action.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

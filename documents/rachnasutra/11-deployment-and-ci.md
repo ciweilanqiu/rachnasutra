@@ -41,6 +41,51 @@ jobs:
 
 The first step fails the job (exit 1) when a confirmed high or critical finding exists. Do not give audit jobs for forked pull requests access to secrets.
 
+## GitHub Action
+
+The Action in `action/` works in any project. It installs a pinned `rachnasutra` release into a temporary folder on the runner, scans your code and writes `rachnasutra-reports/latest.sarif`.
+
+<!-- gen:action-example -->
+```yaml
+name: UI audit
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  rachnasutra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: RachnaSutra
+        id: rachnasutra
+        uses: shahvatsalofficial/rachnasutra/action@v0.21.0
+        with:
+          fail-on: confirmed-critical
+          path: .
+          version: 0.21.0
+      - name: Upload findings
+        if: always() && steps.rachnasutra.outputs.sarif-path && github.event.pull_request.head.repo.fork != true
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ steps.rachnasutra.outputs.sarif-path }}
+          category: rachnasutra
+```
+<!-- /gen:action-example -->
+
+| Input | Default | Meaning |
+|---|---|---|
+| `fail-on` | `confirmed-critical` | Gate level, or a severity |
+| `path` | `.` | Folder to scan, inside the workspace |
+| `version` | the release of this Action | Exact `rachnasutra` version |
+
+Outputs: `sarif-path` and `exit-code`. The step fails when the exit code is not 0, and later steps can still read both outputs with `if: always()`. CI proves this on Windows and Linux with `npm run check:action`, which runs the example in a temporary project outside this repository.
+
 ## One shared workflow, one pull request comment
 
 The repository ships a reusable workflow, `.github/workflows/reusable-rachnasutra.yml`. It checks out your code, runs `rachnasutra ci`, writes a short summary to the job summary, uploads the report as the `rachnasutra-report` artifact and, on a pull request, posts **one** comment that it edits in place on each push. It finds its own comment by a hidden marker and only edits a comment written by a bot, so nobody can make it overwrite a person's comment.
