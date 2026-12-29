@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- A site data pack: `data/gaps.json` lists known gaps with sources and issues, `flows/` holds five flow diagrams, `data/scenarios.json` lists use cases and `data/site/index.json` links them. README and the docs site show the same gaps and flows.
 - The architecture page now covers every module, data flow, trust boundaries, browser mode, the MCP server, the GitHub Action and the release pipeline. Rule, module and line counts are generated from the code.
 - `npm run compare` measures RachnaSutra, axe-core, Lighthouse and Pa11y on the same ACT cases and writes `bench/comparison.json` with a source and date for each value. The comparison page and README show where others are better and where RachnaSutra is better, using measured values only.
 - `npm run bench` re-measures accuracy on pinned W3C ACT cases, with a separate held-out set and an axe-core comparison. Every rule is listed as measured or not measured. Tables and charts are generated from `bench/results.json`, and CI fails when they drift or accuracy falls.

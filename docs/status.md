@@ -51,3 +51,9 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | `agents` | implemented | marked block in four files with `--apply`. Live host smoke is not done |
 | Server mode | partial | `watch` binds 127.0.0.1. The Dockerfile still runs the CLI and does not stay up as a service |
 | Spec folders (`packages/`, `workflows/`, `rules/`, `adapters/`) | deliberately not created | single-package layout until needed; no empty modules |
+
+## Known limits
+
+- Browser mode needs Playwright, which is not installed with the package.
+- The MCP handler reads its input until stdin closes.
+- macOS is not tested in CI.

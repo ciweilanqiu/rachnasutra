@@ -4,7 +4,9 @@
 import { blocks as benchBlocks, charts as benchCharts, llmLine } from '../bench/docs.mjs';
 import { blocks as compareBlocks, charts as compareCharts } from '../bench/compare-docs.mjs';
 import { COUNT_FILES, blocks as archBlocks, diagrams, facts, moduleMap, syncCount } from './architecture.mjs';
-import { DOCS, fill, read, readJson, write } from './lib/check.mjs';
+import { build as buildFlows } from './build-flows.mjs';
+import { DOCS, fill, json, read, readJson, write } from './lib/check.mjs';
+import { INDEX, blocks as siteBlocks, index as siteIndex } from './site-data.mjs';
 
 // Pins for the copy-paste example. Kept apart from the workflows so a
 // Dependabot update to a workflow does not make the generated docs stale.
@@ -68,4 +70,9 @@ export function generate() {
   for (const [f, n, b] of archBlocks(arch, moduleMap())) put(f, n, b);
   for (const [f, svg] of Object.entries(diagrams(arch))) write(f, svg);
   for (const f of COUNT_FILES) write(f, syncCount(read(f), arch.rules));
+
+  const flows = buildFlows();
+  for (const [f, b] of Object.entries(flows.files)) write(f, b);
+  write(INDEX, json(siteIndex()));
+  for (const [f, n, b] of siteBlocks({ gaps: readJson('data/gaps.json').gaps, scenarios: readJson('data/scenarios.json').scenarios, flows: flows.flows })) put(f, n, b);
 }

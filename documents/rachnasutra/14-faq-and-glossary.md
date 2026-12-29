@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### What does the tool not do yet?
+
+We keep a list of known gaps. Each one says why it is missing and what you can do now. More: [known gaps](33-gaps-and-flows.md#known-gaps).
+
 ### How is the tool built?
 
 One engine reads your files and writes reports. The browser mode, the GitHub Action and the agent skills all use that same engine. More: [architecture](03-architecture.md).

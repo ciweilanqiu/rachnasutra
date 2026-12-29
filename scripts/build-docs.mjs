@@ -168,7 +168,7 @@ const GROUPS = [
   ['Start here', ['00', '18', '23', '19', '05', '20', '24']],
   ['Understand', ['01', '02', '03', '07']],
   ['Reference', ['04', '06', '15', '22', '14', '25']],
-  ['Trust and evidence', ['08', '09', '10', '16', '17']],
+  ['Trust and evidence', ['08', '09', '10', '16', '33', '17']],
   ['Operate and contribute', ['11', '27', '26', '28', '29', '12', '13']],
 ];
 const files = readdirSync(srcDir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();

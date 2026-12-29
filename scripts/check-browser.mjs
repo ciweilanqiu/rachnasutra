@@ -7,7 +7,7 @@ import path from 'node:path';
 import { BrowserMissing, runBrowserAudit, serve } from '../dist/browser.js';
 import { HTML, at, list, main, read, unesc } from './lib/check.mjs';
 
-export const PAGES = ['index.html', '00-overview.html', '03-architecture.html', '11-deployment-and-ci.html', '14-faq-and-glossary.html', '16-validation-and-benchmarks.html', '30-comparison.html'];
+export const PAGES = ['index.html', '00-overview.html', '03-architecture.html', '11-deployment-and-ci.html', '14-faq-and-glossary.html', '16-validation-and-benchmarks.html', '30-comparison.html', '33-gaps-and-flows.html'];
 export const WIDTHS = [390, 1440];
 
 /** Judge one rendered page. Pure, so a planted-bad result can be tested. */

@@ -40,6 +40,10 @@ jobs:
         run: node scripts/lib/report.mjs act-cases bench/fetch-cases.mjs
       - name: Report newer competitor releases
         run: node scripts/lib/report.mjs competitors bench/competitor-versions.mjs
+      - name: Report closed gap issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/lib/report.mjs gap-issues scripts/gap-issues.mjs
       - name: GitHub App token
         id: app
         if: vars.AUTOMATION_APP_CLIENT_ID != ''
