@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### How is the tool built?
+
+One engine reads your files and writes reports. The browser mode, the GitHub Action and the agent skills all use that same engine. More: [architecture](03-architecture.md).
+
 ### How does it compare with other tools?
 
 We run it next to axe-core, Lighthouse and Pa11y on the same test pages and publish the scores. RachnaSutra reads your source files and needs no running page. More: [comparison](30-comparison.md).
@@ -126,7 +130,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 
 ### What does it check?
 
-It has 53 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
+It has 57 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](06-audit-rules-reference.md).
 
 ### What does it not check?
 

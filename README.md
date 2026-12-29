@@ -134,7 +134,7 @@ Everything below is reproducible from this repository.
 | Evidence | Result | Where |
 |---|---|---|
 | Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
-| Every rule tested both ways | A failing and a passing input for all 53 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
+| Every rule tested both ways | A failing and a passing input for all 57 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
 | Intentionally flawed fixture | **22 findings**, each with file and line; identical on every run | [sample report](samples/broken-ui/latest.md) |
@@ -332,6 +332,13 @@ Before anything is published, `scripts/release-decision.mjs` checks that the com
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>How is the tool built?</summary>
+
+One engine reads your files and writes reports. The browser mode, the GitHub Action and the agent skills all use that same engine. More: [architecture](documents/rachnasutra/03-architecture.md).
+
+</details>
 
 <details>
 <summary>How does it compare with other tools?</summary>
@@ -546,7 +553,7 @@ A check never changes your source files. It only writes report files. The `fix` 
 <details>
 <summary>What does it check?</summary>
 
-It has 53 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](documents/rachnasutra/06-audit-rules-reference.md).
+It has 57 rules. Examples: pictures with no text description, buttons with no name, text that is hard to read against its background, and pages that block zoom. It reads the code. It does not look at the screen. More: [rules](documents/rachnasutra/06-audit-rules-reference.md).
 
 </details>
 

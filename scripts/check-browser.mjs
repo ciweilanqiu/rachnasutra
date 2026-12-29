@@ -17,6 +17,7 @@ export function judgePage(label, r) {
   if (!r.main) errors.push(`${label}: no main content`);
   if (r.overflow > 1) errors.push(`${label}: ${r.overflow}px wider than the viewport`);
   if (r.brokenImages) errors.push(`${label}: ${r.brokenImages} broken image(s)`);
+  if (r.wideDiagrams) errors.push(`${label}: ${r.wideDiagrams} diagram(s) wider than the viewport`);
   for (const v of r.violations) errors.push(`${label}: axe ${v}`);
   return errors;
 }
@@ -78,7 +79,20 @@ main(import.meta.url, 'check-browser', async () => {
           main: Boolean(document.querySelector('main')),
           overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           brokenImages: [...document.images].filter((i) => i.complete && i.currentSrc && i.naturalWidth === 0).length,
+          wideDiagrams: [...document.querySelectorAll('img[src*="diagrams/"]')].filter((i) => i.getBoundingClientRect().right > document.documentElement.clientWidth + 1).length,
         }));
+        if (name === '03-architecture.html') {
+          for (const theme of ['light', 'dark']) {
+            const shown = await page.evaluate(async (t) => {
+              document.documentElement.setAttribute('data-theme', t);
+              const imgs = [...document.querySelectorAll(`img.t-${t}[src*="diagrams/arch-"]`)];
+              await Promise.all(imgs.map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
+              return imgs.filter((i) => i.offsetWidth > 0 && i.naturalWidth > 0).length;
+            }, theme);
+            if (shown !== 3) errors.push(`${name}@${width}: ${shown} of 3 architecture diagrams shown in ${theme}`);
+          }
+          await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+        }
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         r.violations = axe.violations.map((v) => `${v.id} (${v.nodes[0]?.target.join(' ')})`);
         errors.push(...judgePage(`${name}@${width}`, r));

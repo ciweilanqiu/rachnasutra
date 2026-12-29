@@ -3,6 +3,7 @@
 // Fills generated blocks in the Markdown sources before the HTML site is built.
 import { blocks as benchBlocks, charts as benchCharts, llmLine } from '../bench/docs.mjs';
 import { blocks as compareBlocks, charts as compareCharts } from '../bench/compare-docs.mjs';
+import { COUNT_FILES, blocks as archBlocks, diagrams, facts, moduleMap, syncCount } from './architecture.mjs';
 import { DOCS, fill, read, readJson, write } from './lib/check.mjs';
 
 // Pins for the copy-paste example. Kept apart from the workflows so a
@@ -62,4 +63,9 @@ export function generate() {
   const compare = readJson('bench/comparison.json');
   for (const [f, n, b] of compareBlocks(compare)) put(f, n, b);
   for (const [f, svg] of Object.entries(compareCharts(compare))) write(f, svg);
+
+  const arch = facts();
+  for (const [f, n, b] of archBlocks(arch, moduleMap())) put(f, n, b);
+  for (const [f, svg] of Object.entries(diagrams(arch))) write(f, svg);
+  for (const f of COUNT_FILES) write(f, syncCount(read(f), arch.rules));
 }

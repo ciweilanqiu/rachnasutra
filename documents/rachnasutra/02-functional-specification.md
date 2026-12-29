@@ -25,7 +25,7 @@ These personas are **assumed**, not the result of user research.
 | ID | Requirement | Status | Verified by |
 |---|---|---|---|
 | FR-01 | Scan HTML, JSX, TSX, Vue, Svelte, Astro and CSS/SCSS/LESS files under a path | implemented | broken fixture test, JSX test |
-| FR-02 | Apply 26 deterministic rules and emit findings with id, rule, severity, confidence, status, file, line, evidence, criterion, impact, fix, verification, limitations | implemented | schema validation in tests |
+| FR-02 | Apply the rules in the catalogue and emit findings with id, rule, severity, confidence, status, file, line, evidence, criterion, impact, fix, verification, limitations | implemented | schema validation in tests |
 | FR-03 | Measure text contrast from literal colour pairs and compare with 4.5:1 (3:1 for large text) | implemented | contrast tests |
 | FR-04 | Never claim unrun checks passed; show coverage states | implemented | coverage test |
 | FR-05 | Output JSON, Markdown, accessible HTML and SARIF 2.1.0 | implemented | report tests, SARIF test |
