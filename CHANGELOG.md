@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- Release: a new version on `main` is tagged, released and published after `ci-gate` passes. `publish.yml` and the docs deploy both check `ci-gate` for the same commit, and the published package is verified.
 - CI: one `ci-gate` job now guards `main`. Browser, Docker, coverage, CodeQL and security checks run on every pull request. Node 20 left the CI matrix. Rulesets are stored in `.github/rulesets/`.
 - GitHub Action: `uses: shahvatsalofficial/rachnasutra/action@v0.21.0` works in any project. New inputs `path` and `version`, and outputs `sarif-path` and `exit-code`.
 

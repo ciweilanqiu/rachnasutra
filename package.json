@@ -119,7 +119,8 @@
     "check:gate": "node scripts/ci-gate.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:repo-settings": "node scripts/check-repo-settings.mjs --files-only",
-    "ruleset:apply": "node scripts/apply-ruleset.mjs"
+    "ruleset:apply": "node scripts/apply-ruleset.mjs",
+    "release:decision": "node scripts/release-decision.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

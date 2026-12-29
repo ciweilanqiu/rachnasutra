@@ -27,10 +27,10 @@ Branch `release/X.Y.Z` from `main`. Choose the number by [Semantic Versioning](h
 ## Publish
 
 1. The pull request has every required check green. The required check is `ci-gate` in `ci.yml`.
-2. Squash-merge with `gh pr merge N --squash --match-head-commit <sha>`. Never enable auto-merge.
-3. Update local `main`, then tag the merge commit: `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push origin vX.Y.Z`. The tag must equal `package.json` `version`; the publish workflow refuses a mismatch and refuses a version that is already on npm.
-4. Watch the `Publish` run until it ends. If it fails, nothing was published. Fix the cause with a new pull request; do not move the tag after a published version.
-5. `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <notes>` with the changelog section.
+2. Squash-merge with `gh pr merge N --squash --match-head-commit <sha>`.
+3. When `ci-gate` passes on `main`, `.github/workflows/release.yml` creates the tag and the GitHub release and starts `publish.yml`. `scripts/release-decision.mjs` must agree before anything is published.
+4. Watch the `Publish` run until it ends. The `verify-published` job installs the new version and runs `rachnasutra verify`.
+5. Manual path: `gh workflow run publish.yml --ref main`. It follows the same checks. Do not move a tag after a published version.
 
 ## After the release
 

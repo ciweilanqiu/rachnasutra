@@ -179,7 +179,7 @@ A pa11y file with `"standard": "WCAG2AA"`, `"ignore": ["color-contrast"]` and `"
 
 ## Documentation site
 
-The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasutra/>. `.github/workflows/pages.yml` uploads `documents/rachnasutra/html/` with GitHub Pages. A push to `main` that changes the docs deploys it. `workflow_dispatch` can deploy the current `main` without a docs edit.
+The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasutra/>. `.github/workflows/pages.yml` uploads `documents/rachnasutra/html/` with GitHub Pages. It deploys after `ci-gate` passes on `main`. A manual run deploys the current `main` only when that commit passed `ci-gate`.
 
 ## How this repo protects itself
 
@@ -211,15 +211,16 @@ npm install --save-dev rachnasutra
 
 The package name is `rachnasutra`. It is public. The npm account that publishes it is `shahvatsal`. GitHub install still works: `npx github:shahvatsalofficial/rachnasutra audit .`.
 
-Maintainer publish, from a clean `main` after CI is green:
+## How a release happens
 
-1. Bump `version` in `package.json` and `toolVersion()` in `src/audit.ts`. Add a `CHANGELOG.md` section. Commit and push. Wait until the Linux and Windows CI run is green.
-2. Publish with GitHub Actions, not from a laptop. `.github/workflows/publish.yml` runs on **Actions → Publish → Run workflow**, and also when a tag `vX.Y.Z` is pushed. The tag must equal `package.json` `version`. The job refuses to publish a version that is already on npm. `prepublishOnly` still runs `npm test` and `npm run verify`.
-3. One-time setup on npm, as `shahvatsal`. Open the `rachnasutra` package on npmjs.com, then **Settings → Trusted Publisher → GitHub Actions**. Set the repository owner to `shahvatsalofficial`, the repository to `rachnasutra`, and the workflow filename to `publish.yml`. Leave the environment name empty. Save. Do not create an `NPM_TOKEN` secret. The Action uses GitHub's short-lived OIDC token.
-4. After that save, run the workflow, or push the tag: `git tag -a vX.Y.Z -m "vX.Y.Z"` then `git push origin vX.Y.Z`.
-5. `npm view rachnasutra version` must print the version you just published.
+A release starts when a change that raises the version in `package.json` is merged to `main`. Once `ci-gate` passes for that commit, the release workflow creates the `vX.Y.Z` tag and the GitHub release from `CHANGELOG.md`, then starts `publish.yml`.
 
-A local `npm publish --access public` still works if `npm whoami` prints `shahvatsal`. npm will ask for a one-time password in that terminal. Do not paste the password or a token into chat.
+Before anything is published, `scripts/release-decision.mjs` checks that the commit is on `main`, that `ci-gate` passed for that exact commit, that the tag matches the version, that `CHANGELOG.md` has the version and that npm does not have it yet. If any answer is missing, it stops. After publishing, a clean install runs `rachnasutra verify` and opens an issue if that fails. The docs site is deployed only for a commit that passed `ci-gate`.
+
+- Manual path: run **Actions → Publish → Run workflow** on `main`, or push a `vX.Y.Z` tag. Both follow the same checks.
+- Trusted publishing: on npmjs.com the `rachnasutra` package trusts `shahvatsalofficial/rachnasutra` and the workflow file `publish.yml`, with no environment. There is no npm token.
+- `prepublishOnly` still runs `npm test` and `npm run verify`.
+- Check the result with `npm view rachnasutra version`.
 
 Unpublish is only available for 72 hours, and only if nothing else depends on the version. The publish workflow does not unpublish. Prefer a new patch version over an unpublish. Removing `0.0.0-stage` still needs `npm unpublish rachnasutra@0.0.0-stage` from a terminal, and npm will ask for the one-time password.
 

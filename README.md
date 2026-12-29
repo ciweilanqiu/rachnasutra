@@ -184,7 +184,7 @@ Fails the job on confirmed high or critical findings. A scan that stopped at a l
 
 ### GitHub Action
 
-Copy this into `.github/workflows/ui-audit.yml` in any project. Inputs are `fail-on`, `path` and `version`. Outputs are `sarif-path` and `exit-code`. Details: [Action README](action/README.md).
+Copy this into `.github/workflows/ui-audit.yml` in any project. Inputs are `fail-on`, `path` and `version`. Outputs are `sarif-path` and `exit-code`. Details: [Action README](https://github.com/shahvatsalofficial/rachnasutra/blob/main/action/README.md).
 
 <!-- gen:action-example -->
 ```yaml
@@ -250,11 +250,24 @@ Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests o
 
 The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
 
+## How a release happens
+
+A release starts when a change that raises the version in `package.json` is merged to `main`. Once `ci-gate` passes for that commit, the release workflow creates the `vX.Y.Z` tag and the GitHub release from `CHANGELOG.md`, then starts `publish.yml`.
+
+Before anything is published, `scripts/release-decision.mjs` checks that the commit is on `main`, that `ci-gate` passed for that exact commit, that the tag matches the version, that `CHANGELOG.md` has the version and that npm does not have it yet. If any answer is missing, it stops. After publishing, a clean install runs `rachnasutra verify` and opens an issue if that fails. The docs site is deployed only for a commit that passed `ci-gate`.
+
 ## FAQ
 
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>How does a new version reach npm?</summary>
+
+When the version number goes up on the main branch, the build runs every check. If all pass, a workflow makes the release and sends it to npm. A last step installs it and checks that it works. More: [how a release happens](documents/rachnasutra/11-deployment-and-ci.md#how-a-release-happens).
+
+</details>
 
 <details>
 <summary>What must pass before a change is merged?</summary>

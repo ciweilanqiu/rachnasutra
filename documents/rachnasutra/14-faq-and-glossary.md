@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### How does a new version reach npm?
+
+When the version number goes up on the main branch, the build runs every check. If all pass, a workflow makes the release and sends it to npm. A last step installs it and checks that it works. More: [how a release happens](11-deployment-and-ci.md#how-a-release-happens).
+
 ### What must pass before a change is merged?
 
 Every check in the build must pass. One last step, called `ci-gate`, looks at all of them. If any check failed or stopped, the change cannot be merged. More: [how this repo protects itself](11-deployment-and-ci.md#how-this-repo-protects-itself).

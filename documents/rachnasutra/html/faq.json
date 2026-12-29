@@ -1,5 +1,9 @@
 [
   {
+    "question": "How does a new version reach npm?",
+    "answer": "When the version number goes up on the main branch, the build runs every check. If all pass, a workflow makes the release and sends it to npm. A last step installs it and checks that it works. More: [how a release happens](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html#how-a-release-happens)."
+  },
+  {
     "question": "What must pass before a change is merged?",
     "answer": "Every check in the build must pass. One last step, called `ci-gate`, looks at all of them. If any check failed or stopped, the change cannot be merged. More: [how this repo protects itself](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html#how-this-repo-protects-itself)."
   },
