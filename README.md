@@ -133,7 +133,7 @@ Everything below is reproducible from this repository.
 
 | Evidence | Result | Where |
 |---|---|---|
-| Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not in CI: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
+| Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
 | Every rule tested both ways | A failing and a passing input for all 53 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | W3C ACT test cases | 154 cases, 10 rules: **71% precision, 65% recall** after fixing defects the benchmark found (first run: 53% and 38%) | [act.md](benchmarks/results/act.md) |
 | Comparison with axe-core | axe-core is **more accurate** (92% / 83% against 81% / 73% on 7 comparable rules); RachnaSutra works on source files, offline, in CI | [act-vs-axe.md](benchmarks/results/act-vs-axe.md) |
@@ -277,6 +277,13 @@ Before anything is published, `scripts/release-decision.mjs` checks that the com
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>Does it work on a Mac?</summary>
+
+It should, but macOS is not tested. Every change is tested on Windows and Linux only. More: [support matrix](documents/rachnasutra/26-support-matrix.md).
+
+</details>
 
 <details>
 <summary>How is the project checked for security problems?</summary>

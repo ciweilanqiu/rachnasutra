@@ -237,7 +237,7 @@ ${pager}
 </main>
 ${toc}
 </div>`;
-  const ld = { '@context': 'https://schema.org', '@type': d.home ? 'SoftwareApplication' : 'TechArticle', ...(d.home ? { name: 'RachnaSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : { headline: d.title }), description: d.desc, author: { '@type': 'Person', name: 'Vatsal Shah', url: 'https://shahvatsal.com' }, inLanguage: 'en', license: 'https://www.apache.org/licenses/LICENSE-2.0' };
+  const ld = { '@context': 'https://schema.org', '@type': d.home ? 'SoftwareApplication' : 'TechArticle', ...(d.home ? { name: 'RachnaSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, Linux', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : { headline: d.title }), description: d.desc, author: { '@type': 'Person', name: 'Vatsal Shah', url: 'https://shahvatsal.com' }, inLanguage: 'en', license: 'https://www.apache.org/licenses/LICENSE-2.0' };
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>

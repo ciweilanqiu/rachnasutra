@@ -1,5 +1,9 @@
 [
   {
+    "question": "Does it work on a Mac?",
+    "answer": "It should, but macOS is not tested. Every change is tested on Windows and Linux only. More: [support matrix](https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html)."
+  },
+  {
     "question": "How is the project checked for security problems?",
     "answer": "Each change is scanned for code flaws, leaked secrets, unsafe build files and licences that are not allowed. A weekly scan looks for known flaws in the tools we use. More: [security checks](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html#security-checks)."
   },

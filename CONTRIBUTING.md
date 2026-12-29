@@ -70,3 +70,14 @@ Dependabot opens weekly updates. After `ci-gate` finishes, `scripts/dependabot-a
 - GitHub App: create an App with contents, pull requests and workflows write access. Store its client ID in the variable `AUTOMATION_APP_CLIENT_ID` and its key in the secret `AUTOMATION_APP_PRIVATE_KEY`. Without it, workflow updates stay open.
 
 By hand: `gh pr merge N --squash`, `gh pr update-branch N --rebase`, `gh pr close N`, or comment `@dependabot rebase`.
+
+## Delivery rules
+
+`npm run check:delivery` enforces these on every pull request.
+
+- No macOS runners in CI.
+- CODEOWNERS lists @vatsalshah-ai.
+- The main ruleset asks for 0 approvals and no code owner review.
+- No pull request job waits for a manual approval.
+- No blocking Lighthouse, live-URL or online vulnerability check on pull requests.
+- Every job has timeout-minutes of 10 or less.

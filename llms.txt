@@ -55,6 +55,7 @@
 - Also: vision, flow, canvas, motion, speed, content, convert
 
 ## Key facts
+- Platforms: tested on Windows and Linux. macOS is not tested.
 - Security checks: codeql, dependency-review, zizmor, secret-scan and licences run on every pull request.
 - Dependency updates: safe Dependabot updates auto-merge after ci-gate passes when AUTOMERGE_ENABLED is true.
 - Safety net: .github/workflows/safety-net.yml catches up checks and reports a red main branch.

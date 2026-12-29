@@ -127,7 +127,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:licences": "node scripts/check-licences.mjs",
     "check:zizmor": "node scripts/check-zizmor.mjs",
-    "security:settings": "node scripts/security-settings.mjs"
+    "security:settings": "node scripts/security-settings.mjs",
+    "check:delivery": "node scripts/check-delivery-rules.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

@@ -47,7 +47,7 @@ These personas are **assumed**, not the result of user research.
 | NFR-01 | Privacy | No network, telemetry or model calls; secret redaction in excerpts |
 | NFR-02 | Safety | Audited files are never modified; writes only report files, install and uninstall; path containment |
 | NFR-03 | Determinism | Rules are pure functions of file contents; output is sorted; test asserts identical results across runs |
-| NFR-04 | Portability | Node.js 22 or newer, Node 20 on a best-effort basis; no shell dependencies; CI matrix for Windows, macOS, Linux |
+| NFR-04 | Portability | Node.js 22 or newer, Node 20 on a best-effort basis; no shell dependencies; CI matrix for Windows and Linux; macOS is not tested |
 | NFR-05 | Resource bounds | Limits on file count, file size and time; truncation is reported |
 | NFR-06 | Accessibility of the report | HTML report uses semantic tables, captions, scoped headers, focus styles, light and dark themes |
 | NFR-07 | Honesty | Documented limitations in every report; no numeric score |

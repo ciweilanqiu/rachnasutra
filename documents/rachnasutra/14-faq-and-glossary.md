@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### Does it work on a Mac?
+
+It should, but macOS is not tested. Every change is tested on Windows and Linux only. More: [support matrix](26-support-matrix.md).
+
 ### How is the project checked for security problems?
 
 Each change is scanned for code flaws, leaked secrets, unsafe build files and licences that are not allowed. A weekly scan looks for known flaws in the tools we use. More: [security checks](08-security-and-privacy.md#security-checks).
