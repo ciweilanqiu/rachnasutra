@@ -7,7 +7,7 @@ This page contains the recorded results of the automated test suite and sample r
 | Item | Value |
 |---|---|
 | Command | `npm test` (build, then `node --test test/`) |
-| Node.js | v24 on this machine. CI also runs Node 20, 22, 24 and 26 |
+| Node.js | v24 on this machine. CI also runs Node 22, 24 and 26 |
 | Operating system | Windows 11 (Git Bash) |
 | Tests | 305 |
 | Passed | 305 |
@@ -18,7 +18,7 @@ This page contains the recorded results of the automated test suite and sample r
 
 Typecheck (`npm run typecheck`) and package verification (`node dist/cli.js verify`, 29 PASS lines, 0 FAIL) were also run clean on the same commit.
 
-> **Note:** The recorded run used Node 24 on Windows. The blocking CI matrix is Windows and Linux on Node 20, 22, 24 and 26. macOS is not in CI. GitHub queued `macos-15` for 15 minutes on run 42096695892, then cancelled both jobs before any step. That is a missing runner, not a failed test. No macOS result is claimed.
+> **Note:** The recorded run used Node 24 on Windows. The blocking CI matrix is Windows and Linux on Node 22, 24 and 26. macOS is not in CI. GitHub queued `macos-15` for 15 minutes on run 42096695892, then cancelled both jobs before any step. That is a missing runner, not a failed test. No macOS result is claimed.
 
 ## What each test proves
 

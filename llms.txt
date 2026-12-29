@@ -55,6 +55,7 @@
 - Also: vision, flow, canvas, motion, speed, content, convert
 
 ## Key facts
+- Repository protection: the ci-gate job in .github/workflows/ci.yml must pass before a merge to main.
 - GitHub Action: `uses: shahvatsalofficial/rachnasutra/action@v0.21.0` with inputs fail-on, path, version and outputs sarif-path, exit-code.
 - Install skills: `npx github:shahvatsalofficial/rachnasutra skills install --host <claude|cursor|codex|copilot|gemini> --target .`
 - Audit: `npx github:shahvatsalofficial/rachnasutra audit . --json`

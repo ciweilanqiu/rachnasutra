@@ -133,7 +133,7 @@ Everything below is reproducible from this repository.
 
 | Evidence | Result | Where |
 |---|---|---|
-| Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 20, 22, 24 and 26. macOS is not in CI: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
+| Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not in CI: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
 | Every rule tested both ways | A failing and a passing input for all 53 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
 | W3C ACT test cases | 154 cases, 10 rules: **71% precision, 65% recall** after fixing defects the benchmark found (first run: 53% and 38%) | [act.md](benchmarks/results/act.md) |
 | Comparison with axe-core | axe-core is **more accurate** (92% / 83% against 81% / 73% on 7 comparable rules); RachnaSutra works on source files, offline, in CI | [act-vs-axe.md](benchmarks/results/act-vs-axe.md) |
@@ -244,11 +244,24 @@ Put each finding on the exact line in the pull request. Write a SARIF report, th
 
 Each rule shows its WCAG tag and a link to its page. The job needs `security-events: write`. Full file with pinned actions: [examples/github-code-scanning.yml](examples/github-code-scanning.yml). Nothing leaves the runner.
 
+## How this repo protects itself
+
+Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
+
+The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
+
 ## FAQ
 
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>What must pass before a change is merged?</summary>
+
+Every check in the build must pass. One last step, called `ci-gate`, looks at all of them. If any check failed or stopped, the change cannot be merged. More: [how this repo protects itself](documents/rachnasutra/11-deployment-and-ci.md#how-this-repo-protects-itself).
+
+</details>
 
 <details>
 <summary>Is there a GitHub Action?</summary>

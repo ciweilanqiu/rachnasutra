@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### What must pass before a change is merged?
+
+Every check in the build must pass. One last step, called `ci-gate`, looks at all of them. If any check failed or stopped, the change cannot be merged. More: [how this repo protects itself](11-deployment-and-ci.md#how-this-repo-protects-itself).
+
 ### Is there a GitHub Action?
 
 Yes. Add one step to a workflow in your own project. It installs a fixed release, checks your code and writes a report file. More: [GitHub Action](11-deployment-and-ci.md#github-action).

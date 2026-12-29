@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- CI: one `ci-gate` job now guards `main`. Browser, Docker, coverage, CodeQL and security checks run on every pull request. Node 20 left the CI matrix. Rulesets are stored in `.github/rulesets/`.
 - GitHub Action: `uses: shahvatsalofficial/rachnasutra/action@v0.21.0` works in any project. New inputs `path` and `version`, and outputs `sarif-path` and `exit-code`.
 
 - npm Dependabot pull requests that only bump a patch or minor dependency, and whose required checks pass, are set to auto-merge. A GitHub Actions pin change stays open, because the workflow token cannot merge a workflow file. A major bump, a `0.x` minor bump, or any other file also stays open. The published package version is not changed by those merges.

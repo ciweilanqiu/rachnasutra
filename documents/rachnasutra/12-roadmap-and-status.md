@@ -90,7 +90,7 @@ Semantic versioning. The report `schemaVersion` changes independently. Rule addi
 
 | Gap | Impact | Plan |
 |---|---|---|
-| Cross-platform results | Windows and Linux with Node 20, 22, 24 and 26 run in the blocking CI matrix. macOS is not run: GitHub cancels the job before a runner starts | Do not claim a macOS result |
+| Cross-platform results | Windows and Linux with Node 22, 24 and 26 run in the blocking CI matrix. macOS is not run: GitHub cancels the job before a runner starts | Do not claim a macOS result |
 | Spec folders (`packages/`, `workflows/`, `rules/`, `adapters/`) not created | None functionally; avoids empty modules | Split when browser module lands |
 | Social preview image must be uploaded in the GitHub UI | Link previews show the default image until then | `assets/social-preview.png` is ready to upload |
 | Host adapters unverified live | Install may need path tweaks for some hosts | Live smoke tests |

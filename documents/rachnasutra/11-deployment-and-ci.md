@@ -149,7 +149,7 @@ The tool is single-threaded and uses memory proportional to the largest files it
 
 ## Container
 
-`Dockerfile` uses `node:22-bookworm-slim`, runs `npm ci --ignore-scripts` and `npm run build`, and starts `node dist/cli.js`. Mount the project read-only and pass the audit command. The image has no browser. `.github/workflows/docker.yml` builds it on Ubuntu and runs `version`. This PC has no Docker, so the image was not built here. Example: `docker build -t rachnasutra .` then `docker run --rm -v "$PWD:/work:ro" -w /work rachnasutra audit /work`.
+`Dockerfile` uses `node:22-bookworm-slim`, runs `npm ci --ignore-scripts` and `npm run build`, and starts `node dist/cli.js`. Mount the project read-only and pass the audit command. The image has no browser. The `docker` job in `.github/workflows/ci.yml` builds it on Ubuntu and runs `version`. This PC has no Docker, so the image was not built here. Example: `docker build -t rachnasutra .` then `docker run --rm -v "$PWD:/work:ro" -w /work rachnasutra audit /work`.
 
 ## Conformance draft
 
@@ -181,16 +181,22 @@ A pa11y file with `"standard": "WCAG2AA"`, `"ignore": ["color-contrast"]` and `"
 
 The HTML documentation is live at <https://shahvatsalofficial.github.io/rachnasutra/>. `.github/workflows/pages.yml` uploads `documents/rachnasutra/html/` with GitHub Pages. A push to `main` that changes the docs deploys it. `workflow_dispatch` can deploy the current `main` without a docs edit.
 
+## How this repo protects itself
+
+Every pull request runs one set of checks in `.github/workflows/ci.yml`: tests on Windows and Linux with Node 22, 24 and 26, coverage, actionlint, dependency review, zizmor, CodeQL, browser checks, the Docker build and the Action consumer test. One job, `ci-gate`, needs all of them and fails if any failed, was cancelled or was skipped without a reason.
+
+The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull request is required, `ci-gate` must pass, history stays linear, and force pushes and deletion are blocked. `v*` tags cannot be moved or deleted. `node scripts/check-repo-settings.mjs` compares the live settings with these files, and a weekly report shows any drift.
+
 ## Checks on this repository
 
 | Workflow | Runs on | What fails it |
 |---|---|---|
-| `ci.yml` | pull request, `main` | typecheck, tests, verify, stale HTML docs, broken package. Required to merge |
-| `codeql.yml` | pull request, `main`, weekly | the analysis cannot run. Findings go to the Security tab |
-| `security.yml` | pull request, `main`, weekly | a new dependency or a locked one with a known moderate or worse vulnerability, or a bad registry signature. zizmor findings go to the Security tab |
-| `quality.yml` | pull request, `main` | an actionlint error, or test coverage under 90% lines, 80% branches or 85% functions |
-| `scorecard.yml` | pull request, `main`, weekly | the analysis cannot run. On `main` and weekly, the overall score or any check below `docs/scorecard-floor.json` also fails. A pull-request probe is not the floor, because it omits checks. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
-| `browser.yml`, `docker.yml` | `main`, manual | browser mode or the image build breaks |
+| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, CodeQL, browser checks, Docker, Action consumer |
+| `codeql.yml` | weekly, manual | the analysis cannot run. Findings go to the Security tab |
+| `security.yml` | weekly, manual | a locked dependency with a known moderate or worse vulnerability, or a bad registry signature |
+| `scorecard.yml` | `main`, weekly | the analysis cannot run, or the overall score or any check is below `docs/scorecard-floor.json`. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
+| `browser.yml` | weekly, manual | full browser mode, Lighthouse included, breaks |
+| `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
 
 Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. A patch or minor npm Dependabot pull request is set to auto-merge after the required checks pass. A GitHub Actions pin change stays open, because the workflow token cannot merge a change to a workflow file. A major bump, a `0.x` minor bump, or a change outside the lockfile and `package.json` also stays open.
 

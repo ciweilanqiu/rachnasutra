@@ -1,17 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 // Fills generated blocks in the Markdown sources before the HTML site is built.
-import { DOCS, fill, list, read, readJson, write } from './lib/check.mjs';
+import { DOCS, fill, read, readJson, write } from './lib/check.mjs';
 
-/** The pinned `uses:` value for an action, taken from this repository's workflows. */
-export function pin(action) {
-  const [owner, repo] = action.split('/');
-  for (const f of list('.github/workflows')) {
-    const m = new RegExp(`uses: ${owner}/${repo}(?:/[\\w-]+)?@([0-9a-f]{40}) # (\\S+)`).exec(read(f));
-    if (m) return `${action}@${m[1]} # ${m[2]}`;
-  }
-  throw new Error(`no pinned ${action} in .github/workflows`);
-}
+// Pins for the copy-paste example. Kept apart from the workflows so a
+// Dependabot update to a workflow does not make the generated docs stale.
+const PINS = {
+  'actions/checkout': '3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1',
+  'github/codeql-action/upload-sarif': '536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7',
+};
+export const pin = (action) => `${action}@${PINS[action]}`;
 
 export function actionExample(version) {
   return [
@@ -52,5 +50,5 @@ export function generate() {
   const { version } = readJson('package.json');
   const put = (file, name, body) => write(file, fill(read(file), name, body));
   for (const f of ['action/README.md', 'README.md', `${DOCS}/11-deployment-and-ci.md`]) put(f, 'action-example', actionExample(version));
-  write('action/action.yml', read('action/action.yml').replace(/uses: actions\/setup-node@.*$/m, `uses: ${pin('actions/setup-node')}`).replace(/(^  version:\n(?: {4}.*\n)*? {4}default: )\S+$/m, `$1${version}`));
+  write('action/action.yml', read('action/action.yml').replace(/(^  version:\n(?: {4}.*\n)*? {4}default: )\S+$/m, `$1${version}`));
 }

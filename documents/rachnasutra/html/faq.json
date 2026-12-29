@@ -1,5 +1,9 @@
 [
   {
+    "question": "What must pass before a change is merged?",
+    "answer": "Every check in the build must pass. One last step, called `ci-gate`, looks at all of them. If any check failed or stopped, the change cannot be merged. More: [how this repo protects itself](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html#how-this-repo-protects-itself)."
+  },
+  {
     "question": "Is there a GitHub Action?",
     "answer": "Yes. Add one step to a workflow in your own project. It installs a fixed release, checks your code and writes a report file. More: [GitHub Action](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html#github-action)."
   },
