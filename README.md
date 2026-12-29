@@ -252,6 +252,20 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 
 A safety net starts missing checks on `main`, opens one issue when `main` is red and reverts only a bad bot merge. The manual path is in [CONTRIBUTING](CONTRIBUTING.md#manual-path).
 
+## Security checks
+
+These jobs run on every pull request and feed `ci-gate`:
+
+| Job | What it checks |
+|---|---|
+| `codeql` | Code and workflow analysis with CodeQL |
+| `dependency-review` | Changes to dependencies |
+| `zizmor` | Workflow security. High severity findings fail, lower ones are reported |
+| `secret-scan` | The full git history, with a pinned gitleaks and a reasoned allow list |
+| `licences` | Licences of development dependencies and packaged files |
+
+`npm audit` runs weekly and opens one issue when it finds a problem. `scripts/security-settings.mjs` checks the repository security settings every week.
+
 ## How a release happens
 
 A release starts when a change that raises the version in `package.json` is merged to `main`. Once `ci-gate` passes for that commit, the release workflow creates the `vX.Y.Z` tag and the GitHub release from `CHANGELOG.md`, then starts `publish.yml`.
@@ -263,6 +277,13 @@ Before anything is published, `scripts/release-decision.mjs` checks that the com
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>How is the project checked for security problems?</summary>
+
+Each change is scanned for code flaws, leaked secrets, unsafe build files and licences that are not allowed. A weekly scan looks for known flaws in the tools we use. More: [security checks](documents/rachnasutra/08-security-and-privacy.md#security-checks).
+
+</details>
 
 <details>
 <summary>Do dependency updates merge by themselves?</summary>

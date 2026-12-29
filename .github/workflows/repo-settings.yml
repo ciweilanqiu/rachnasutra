@@ -28,3 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.REPO_SETTINGS_TOKEN || github.token }}
         run: node scripts/lib/report.mjs rulesets scripts/check-repo-settings.mjs
+      - name: Security settings
+        env:
+          GH_TOKEN: ${{ secrets.REPO_SETTINGS_TOKEN || github.token }}
+        run: node scripts/lib/report.mjs security-settings scripts/security-settings.mjs

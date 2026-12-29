@@ -96,6 +96,12 @@ export function npm(args, opts = {}) {
   return spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...opts });
 }
 
+/** The first entry of `npm pack --json`, which is a list or a map depending on npm. */
+export function packed(stdout) {
+  const data = JSON.parse(stdout);
+  return Array.isArray(data) ? data[0] : Object.values(data)[0];
+}
+
 export const node = (args, opts = {}) => spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, cwd: ROOT, ...opts });
 
 export function gh(args, opts = {}) {

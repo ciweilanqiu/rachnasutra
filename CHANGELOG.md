@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- Security: a full-history secret scan and a licence check run on pull requests, high severity zizmor findings fail, `npm audit` moved to a weekly report, and repository security settings are checked as code.
 - Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, supports workflow and Docker updates, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.
 - Safety net: missing checks on `main` are started, a red `main` opens one issue, a bad bot merge gets a revert pull request, and a monthly repo health issue lists what is waiting.
 - Release: a new version on `main` is tagged, released and published after `ci-gate` passes. `publish.yml` and the docs deploy both check `ci-gate` for the same commit, and the published package is verified.

@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### How is the project checked for security problems?
+
+Each change is scanned for code flaws, leaked secrets, unsafe build files and licences that are not allowed. A weekly scan looks for known flaws in the tools we use. More: [security checks](08-security-and-privacy.md#security-checks).
+
 ### Do dependency updates merge by themselves?
 
 Only safe ones. A small update that passes every check can merge on its own. A risky or failed update stays open with a label and a note that says why. More: [dependency updates](../../CONTRIBUTING.md#dependency-updates).

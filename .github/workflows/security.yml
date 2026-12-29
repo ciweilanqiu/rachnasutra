@@ -18,6 +18,9 @@ jobs:
   npm-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,7 +30,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: No known vulnerability, development tools included
-        run: npm audit --audit-level=moderate
-      - name: Registry signatures and provenance verify
-        run: npm audit signatures
+      - name: Audit dependencies and keep one issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/audit-report.mjs

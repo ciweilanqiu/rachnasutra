@@ -71,3 +71,17 @@ Report vulnerabilities privately through GitHub: https://github.com/shahvatsalof
 - Review `reports/` before sharing.
 - Do not run any tool on code you are not authorized to review.
 - Keep AI IDE permissions narrow; require approval for edits.
+
+## Security checks
+
+These jobs run on every pull request and feed `ci-gate`:
+
+| Job | What it checks |
+|---|---|
+| `codeql` | Code and workflow analysis with CodeQL |
+| `dependency-review` | Changes to dependencies |
+| `zizmor` | Workflow security. High severity findings fail, lower ones are reported |
+| `secret-scan` | The full git history, with a pinned gitleaks and a reasoned allow list |
+| `licences` | Licences of development dependencies and packaged files |
+
+`npm audit` runs weekly and opens one issue when it finds a problem. `scripts/security-settings.mjs` checks the repository security settings every week.

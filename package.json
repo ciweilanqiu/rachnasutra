@@ -123,7 +123,11 @@
     "release:decision": "node scripts/release-decision.mjs",
     "manual": "node scripts/manual-path.mjs",
     "safety-net": "node scripts/safety-net.mjs --dry-run",
-    "automerge": "node scripts/dependabot-automerge.mjs"
+    "automerge": "node scripts/dependabot-automerge.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:licences": "node scripts/check-licences.mjs",
+    "check:zizmor": "node scripts/check-zizmor.mjs",
+    "security:settings": "node scripts/security-settings.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

@@ -195,9 +195,9 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 
 | Workflow | Runs on | What fails it |
 |---|---|---|
-| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, CodeQL, browser checks, Docker, Action consumer |
+| `ci.yml` | pull request, `main`, manual | any job under `ci-gate`: tests, coverage under 90% lines, 80% branches or 85% functions, actionlint, dependency review, zizmor, secret scan, licences, CodeQL, browser checks, Docker, Action consumer |
 | `codeql.yml` | weekly, manual | the analysis cannot run. Findings go to the Security tab |
-| `security.yml` | weekly, manual | a locked dependency with a known moderate or worse vulnerability, or a bad registry signature |
+| `security.yml` | weekly, manual | never. A vulnerable dependency or a bad signature opens one issue |
 | `scorecard.yml` | `main`, weekly | the analysis cannot run, or the overall score or any check is below `docs/scorecard-floor.json`. The test job rejects a commit that lowers the floor file. A score of 8 or higher is not required |
 | `browser.yml` | weekly, manual | full browser mode, Lighthouse included, breaks |
 | `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |

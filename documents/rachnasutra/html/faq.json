@@ -1,5 +1,9 @@
 [
   {
+    "question": "How is the project checked for security problems?",
+    "answer": "Each change is scanned for code flaws, leaked secrets, unsafe build files and licences that are not allowed. A weekly scan looks for known flaws in the tools we use. More: [security checks](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html#security-checks)."
+  },
+  {
     "question": "Do dependency updates merge by themselves?",
     "answer": "Only safe ones. A small update that passes every check can merge on its own. A risky or failed update stays open with a label and a note that says why. More: [dependency updates](https://github.com/shahvatsalofficial/rachnasutra/blob/main/CONTRIBUTING.md#dependency-updates)."
   },

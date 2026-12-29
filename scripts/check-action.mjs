@@ -5,7 +5,7 @@
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { ROOT, at, flag, main, node, npm, read, readJson, section } from './lib/check.mjs';
+import { ROOT, at, flag, main, node, npm, packed, read, readJson, section } from './lib/check.mjs';
 
 export const EXAMPLE_FILES = ['action/README.md', 'README.md', 'documents/rachnasutra/11-deployment-and-ci.md'];
 
@@ -48,7 +48,7 @@ export function checkExample(file, md, version) {
 export function pack(dest) {
   const out = npm(['pack', '--ignore-scripts', '--json', '--pack-destination', dest], { cwd: ROOT });
   if (out.status !== 0) throw new Error(`npm pack failed: ${out.stderr}`);
-  return path.join(dest, JSON.parse(out.stdout)[0].filename);
+  return path.join(dest, packed(out.stdout).filename);
 }
 
 export function runConsumer(fixture, tarball, inputs, base) {
