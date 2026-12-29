@@ -202,7 +202,7 @@ The rules for `main` are stored as code in `.github/rulesets/main.json`: a pull 
 | `browser.yml` | weekly, manual | full browser mode, Lighthouse included, breaks |
 | `repo-settings.yml` | weekly, manual | never. It reports drift in the job summary |
 
-Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. A patch or minor npm Dependabot pull request is set to auto-merge after the required checks pass. A GitHub Actions pin change stays open, because the workflow token cannot merge a change to a workflow file. A major bump, a `0.x` minor bump, or a change outside the lockfile and `package.json` also stays open.
+Every action is pinned to a commit and the container images to a digest. Dependabot proposes updates. When `AUTOMERGE_ENABLED` is `true`, a safe Dependabot update is set to auto-merge after `ci-gate` passes. Workflow updates use a GitHub App token. Anything unsafe or failed stays open with the `needs-attention` label. See [Dependency updates](../../CONTRIBUTING.md#dependency-updates).
 
 ## Release and distribution
 

@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### Do dependency updates merge by themselves?
+
+Only safe ones. A small update that passes every check can merge on its own. A risky or failed update stays open with a label and a note that says why. More: [dependency updates](../../CONTRIBUTING.md#dependency-updates).
+
 ### What happens if the main branch breaks?
 
 One issue is opened and nothing is released. If a bot made the change, a pull request undoes it once the checks pass. The issue closes when the branch is green again. More: [safety net](11-deployment-and-ci.md#safety-net).

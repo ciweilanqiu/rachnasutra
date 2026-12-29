@@ -122,7 +122,8 @@
     "ruleset:apply": "node scripts/apply-ruleset.mjs",
     "release:decision": "node scripts/release-decision.mjs",
     "manual": "node scripts/manual-path.mjs",
-    "safety-net": "node scripts/safety-net.mjs --dry-run"
+    "safety-net": "node scripts/safety-net.mjs --dry-run",
+    "automerge": "node scripts/dependabot-automerge.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

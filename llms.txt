@@ -55,6 +55,7 @@
 - Also: vision, flow, canvas, motion, speed, content, convert
 
 ## Key facts
+- Dependency updates: safe Dependabot updates auto-merge after ci-gate passes when AUTOMERGE_ENABLED is true.
 - Safety net: .github/workflows/safety-net.yml catches up checks and reports a red main branch.
 - Releases: published by .github/workflows/publish.yml only after ci-gate passes for that commit.
 - Repository protection: the ci-gate job in .github/workflows/ci.yml must pass before a merge to main.

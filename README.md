@@ -265,6 +265,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
 <details>
+<summary>Do dependency updates merge by themselves?</summary>
+
+Only safe ones. A small update that passes every check can merge on its own. A risky or failed update stays open with a label and a note that says why. More: [dependency updates](CONTRIBUTING.md#dependency-updates).
+
+</details>
+
+<details>
 <summary>What happens if the main branch breaks?</summary>
 
 One issue is opened and nothing is released. If a bot made the change, a pull request undoes it once the checks pass. The issue closes when the branch is green again. More: [safety net](documents/rachnasutra/11-deployment-and-ci.md#safety-net).

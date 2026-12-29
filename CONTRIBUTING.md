@@ -59,3 +59,14 @@ Automation handles merges, reverts, reruns and releases, and each one still work
 | Release | **Actions → Publish → Run workflow** on `main` | `npm run manual -- release` |
 
 The safety net (`.github/workflows/safety-net.yml`) starts missing checks on `main`, opens one `main-red` issue when `ci-gate` fails, and opens a revert pull request only for a bot merge. Opening that pull request needs the GitHub App described under dependency updates.
+
+## Dependency updates
+
+Dependabot opens weekly updates. After `ci-gate` finishes, `scripts/dependabot-automerge.mjs` decides whether to auto-merge.
+
+- Allowed: patch and minor updates to GitHub Actions and dev dependencies, patch updates to runtime dependencies, and a new Docker digest or patch tag.
+- Held: anything else. A held update gets the `needs-attention` label and one comment with the reason.
+- Kill switch: set the repository variable `AUTOMERGE_ENABLED` to `false`. Auto-merge runs only when it is `true` and `main` requires `ci-gate`.
+- GitHub App: create an App with contents, pull requests and workflows write access. Store its client ID in the variable `AUTOMATION_APP_CLIENT_ID` and its key in the secret `AUTOMATION_APP_PRIVATE_KEY`. Without it, workflow updates stay open.
+
+By hand: `gh pr merge N --squash`, `gh pr update-branch N --rebase`, `gh pr close N`, or comment `@dependabot rebase`.

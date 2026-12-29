@@ -1,5 +1,9 @@
 [
   {
+    "question": "Do dependency updates merge by themselves?",
+    "answer": "Only safe ones. A small update that passes every check can merge on its own. A risky or failed update stays open with a label and a note that says why. More: [dependency updates](https://github.com/shahvatsalofficial/rachnasutra/blob/main/CONTRIBUTING.md#dependency-updates)."
+  },
+  {
     "question": "What happens if the main branch breaks?",
     "answer": "One issue is opened and nothing is released. If a bot made the change, a pull request undoes it once the checks pass. The issue closes when the branch is green again. More: [safety net](https://shahvatsalofficial.github.io/rachnasutra/11-deployment-and-ci.html#safety-net)."
   },

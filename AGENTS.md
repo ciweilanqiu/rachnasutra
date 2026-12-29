@@ -24,7 +24,7 @@ These rules bind Claude, Cursor, Antigravity, Kiro, Codex, Copilot and any other
 
 ## Releases
 
-The release steps are in [docs/release.md](docs/release.md) and are the same for Claude, Cursor, Antigravity, Codex, Copilot and any other tool. One JIRA epic is one version. Old ClickUp IDs such as `14yh2xk1r8f` stay as history. Do not publish that version while an acceptance line is open. Do not claim an OpenSSF Gold badge or Scorecard 10. The logo comes from the Google Drive v2 folder named in `docs/release.md`; do not redraw it. Publishing goes through the GitHub Actions `Publish` workflow after `ci-gate` passes on `main`. Raise the version only when the maintainer asked for a release. Never publish from a laptop, never add an npm token, never enable auto-merge. `main` is protected by the `ci-gate` check described in `.github/rulesets/main.json`.
+The release steps are in [docs/release.md](docs/release.md) and are the same for Claude, Cursor, Antigravity, Codex, Copilot and any other tool. One JIRA epic is one version. Old ClickUp IDs such as `14yh2xk1r8f` stay as history. Do not publish that version while an acceptance line is open. Do not claim an OpenSSF Gold badge or Scorecard 10. The logo comes from the Google Drive v2 folder named in `docs/release.md`; do not redraw it. Publishing goes through the GitHub Actions `Publish` workflow after `ci-gate` passes on `main`. Raise the version only when the maintainer asked for a release. Never publish from a laptop, never add an npm token, never enable auto-merge for a release. Only Dependabot updates and safety-net reverts auto-merge. `main` is protected by the `ci-gate` check described in `.github/rulesets/main.json`.
 
 ## Work tracker and review
 

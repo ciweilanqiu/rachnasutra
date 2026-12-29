@@ -25,7 +25,9 @@ export function judgePage(label, r) {
 export function brokenLinks(dir = HTML) {
   const errors = [];
   for (const f of list(dir).filter((x) => x.endsWith('.html') && !x.includes('/samples/'))) {
-    const html = read(f).split(/<script\b[^>]*>[\s\S]*?<\/script\s*>/i).join('');
+    const text = read(f);
+    const end = text.indexOf('<script>window.__DOCS_INDEX__');
+    const html = end < 0 ? text : text.slice(0, end);
     for (const [, href] of html.matchAll(/(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
       const h = unesc(href);
       if (/^(https?:|mailto:|data:|\/\/)/.test(h)) continue;
