@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- `npm run bench` re-measures accuracy on pinned W3C ACT cases, with a separate held-out set and an axe-core comparison. Every rule is listed as measured or not measured. Tables and charts are generated from `bench/results.json`, and CI fails when they drift or accuracy falls.
 - CI: `npm run check:delivery` enforces the delivery rules on Windows and Linux. macOS is shown as not tested. Dependency review now warns on pull requests.
 - Security: a full-history secret scan and a licence check run on pull requests, high severity zizmor findings fail, `npm audit` moved to a weekly report, and repository security settings are checked as code.
 - Dependabot: auto-merge now confirms that `main` requires `ci-gate`, checks each changed key, supports workflow and Docker updates, labels held updates `needs-attention` and obeys the `AUTOMERGE_ENABLED` switch.

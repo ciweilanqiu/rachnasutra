@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### How accurate are the checks?
+
+We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. axe-core scores higher on the same pages. More: [benchmarks](16-validation-and-benchmarks.md#current-benchmark).
+
 ### Does it work on a Mac?
 
 It should, but macOS is not tested. Every change is tested on Windows and Linux only. More: [support matrix](26-support-matrix.md).

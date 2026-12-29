@@ -135,8 +135,6 @@ Everything below is reproducible from this repository.
 |---|---|---|
 | Automated tests | All tests pass on every pull request; the CI badge above is the live result. Blocking CI is Windows and Linux on Node 22, 24 and 26. macOS is not tested: GitHub cancels those jobs before a runner starts | [test-results.txt](https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/evidence/test-results.txt) |
 | Every rule tested both ways | A failing and a passing input for all 53 rules, plus false-positive guards; the same inputs generate the docs | [rule examples](documents/rachnasutra/15-rule-examples.md) |
-| W3C ACT test cases | 154 cases, 10 rules: **71% precision, 65% recall** after fixing defects the benchmark found (first run: 53% and 38%) | [act.md](benchmarks/results/act.md) |
-| Comparison with axe-core | axe-core is **more accurate** (92% / 83% against 81% / 73% on 7 comparable rules); RachnaSutra works on source files, offline, in CI | [act-vs-axe.md](benchmarks/results/act-vs-axe.md) |
 | 12 public repositories | 1,360 files, 767 findings; manual check of 95 findings: **77% clearly real, 93% real or context-dependent**; 7 false-positive patterns found and fixed | [real-world.md](benchmarks/results/real-world.md) |
 | Before and after on a real template | 14 findings resolved, 0 introduced; axe-core agrees | [case study](case-studies/clean-blog/README.md) |
 | Intentionally flawed fixture | **22 findings**, each with file and line; identical on every run | [sample report](samples/broken-ui/latest.md) |
@@ -145,7 +143,23 @@ Everything below is reproducible from this repository.
 | Security tests | Secret redaction, path traversal, report escaping, prompt-injection text in audited files | [security doc](documents/rachnasutra/08-security-and-privacy.md) |
 | Browser mode | `audit --mode browser` on this machine used Edge, wrote `screenshot.png`, ran axe-core, and recorded Lighthouse lab scores. Exit 3 only when Playwright or a browser binary is missing | [status](docs/status.md) |
 
-What is **not** proven: the skills have not yet been verified inside live AI IDEs ([protocol and status](documents/rachnasutra/17-host-smoke-tests.md)); manual labelling of findings was done by the author with AI assistance, not independently; screen-reader and keyboard testing are still manual. The published static comparison with axe-core is unchanged (92% / 83% against 81% / 73%). Browser mode calls axe-core; it does not replace that comparison. Full discussion: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
+### Benchmarks
+
+<!-- gen:bench -->
+Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5. [Source data](https://github.com/shahvatsalofficial/rachnasutra/blob/main/bench/results.json).
+
+| Benchmark | Cases | Precision / recall |
+|---|---|---|
+| Seen ACT cases (10 ACT rules, used to fix rules earlier) | 154 | 70% / 73% |
+| Held-out ACT cases (7 ACT rules, never used to fix rules) | 79 | 67% / 55% |
+| RachnaSutra on the 10 ACT rules shared with axe-core | 146 | 77% / 73% |
+| axe-core 4.14.1 on the same cases | 146 | 94% / 89% |
+| Rules measured | 16 of 57 | the rest are listed as not measured |
+<!-- /gen:bench -->
+
+Run `npm run bench` to measure again. Details: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
+
+What is **not** proven: the skills have not yet been verified inside live AI IDEs ([protocol and status](documents/rachnasutra/17-host-smoke-tests.md)); manual labelling of findings was done by the author with AI assistance, not independently; screen-reader and keyboard testing are still manual. Browser mode calls axe-core; it does not replace the static comparison above. Full discussion: [Validation and benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md).
 
 Example output:
 
@@ -277,6 +291,13 @@ Before anything is published, `scripts/release-decision.mjs` checks that the com
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>How accurate are the checks?</summary>
+
+We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. axe-core scores higher on the same pages. More: [benchmarks](documents/rachnasutra/16-validation-and-benchmarks.md#current-benchmark).
+
+</details>
 
 <details>
 <summary>Does it work on a Mac?</summary>

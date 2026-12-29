@@ -46,7 +46,7 @@
 | Planted benchmark corpus | implemented | Three pages. Live compare on 2026-12-14. Not the ACT score. See [Validation and benchmarks](16-validation-and-benchmarks.md) |
 | Dockerfile | implemented | Static CLI only |
 | Gujarati README | implemented | `README.gu.md` |
-| ACT, axe-core and real-world validation | implemented | see [Validation and benchmarks](16-validation-and-benchmarks.md) |
+| ACT, axe-core and real-world validation | implemented | `npm run bench` re-measures seen and held-out ACT cases; see [Validation and benchmarks](16-validation-and-benchmarks.md) |
 | Live host smoke tests | not done | protocol in [Host smoke tests](17-host-smoke-tests.md) |
 | Blind re-test on new repositories | planned | |
 
@@ -54,7 +54,7 @@
 
 ### Next: rule depth and confidence
 
-1. Maturity label and published precision and recall for every rule.
+1. Maturity label for every rule. Precision and recall are published for each rule with an ACT match.
 2. Explain pages for every rule.
 3. A programmatic Node API and a semver policy for output.
 

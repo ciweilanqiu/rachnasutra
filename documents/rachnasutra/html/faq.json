@@ -1,5 +1,9 @@
 [
   {
+    "question": "How accurate are the checks?",
+    "answer": "We test the rules on public W3C test pages and publish the score. Some pages were kept aside, so the score on them is a fair test. axe-core scores higher on the same pages. More: [benchmarks](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html#current-benchmark)."
+  },
+  {
     "question": "Does it work on a Mac?",
     "answer": "It should, but macOS is not tested. Every change is tested on Windows and Linux only. More: [support matrix](https://shahvatsalofficial.github.io/rachnasutra/26-support-matrix.html)."
   },

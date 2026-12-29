@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 // Fills generated blocks in the Markdown sources before the HTML site is built.
+import { blocks as benchBlocks, charts as benchCharts, llmLine } from '../bench/docs.mjs';
 import { DOCS, fill, read, readJson, write } from './lib/check.mjs';
 
 // Pins for the copy-paste example. Kept apart from the workflows so a
@@ -51,4 +52,9 @@ export function generate() {
   const put = (file, name, body) => write(file, fill(read(file), name, body));
   for (const f of ['action/README.md', 'README.md', `${DOCS}/11-deployment-and-ci.md`]) put(f, 'action-example', actionExample(version));
   write('action/action.yml', read('action/action.yml').replace(/(^  version:\n(?: {4}.*\n)*? {4}default: )\S+$/m, `$1${version}`));
+
+  const bench = readJson('bench/results.json');
+  for (const [f, n, b] of benchBlocks(bench)) put(f, n, b);
+  for (const [f, svg] of Object.entries(benchCharts(bench))) write(f, svg);
+  write('llms.txt', read('llms.txt').replace(/^- Benchmark: .*$/m, () => llmLine(bench)));
 }

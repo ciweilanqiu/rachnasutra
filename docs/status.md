@@ -5,7 +5,7 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Area | Status | Notes |
 |---|---|---|
 | Static audit CLI, 53 rules | implemented | Tests run in CI; failing and passing case per rule in `fixtures/rule-cases.mjs`. Twenty of them shipped in 0.18.0 (RS-A11Y-023 through RS-A11Y-034, RS-DQ-001 through RS-DQ-003, RS-PERF-003, RS-PERF-004, RS-RESP-004, RS-MOT-002, RS-CONT-003). |
-| Validation: ACT, axe-core, 12 real repositories, case study | implemented | `benchmarks/`, `documents/rachnasutra/16-validation-and-benchmarks.md` |
+| Validation: ACT, axe-core, 12 real repositories, case study | implemented | `npm run bench` measures seen and held-out pinned ACT cases and axe-core into `bench/results.json`; every rule is measured or not measured with a reason. Older runs and the real-world audit are in `benchmarks/`. See `documents/rachnasutra/16-validation-and-benchmarks.md` |
 | Live host smoke tests | not done | `documents/rachnasutra/17-host-smoke-tests.md` |
 | Measured contrast (literal CSS pairs, inline styles) | implemented | cascade, gradients, images not resolved |
 | JSON / Markdown / HTML / SARIF reports | implemented | HTML escaping tested |
@@ -20,8 +20,8 @@ Last updated for 0.21.0. Statuses: **implemented** (code + test), **adapter** (f
 | Baseline gate, disable comments with reasons | implemented | `.rachnasutra/baseline.json`; a reason is required |
 | Error codes, `--quiet`, `completion` | implemented | `RS-E###` on every error; bash, zsh, fish and PowerShell scripts. No colour or cursor codes are ever printed |
 | Privacy and hostile-file limits | implemented | no network in static mode (tested); per-file time limit; size and total limits; partial scans never pass a gate |
-| CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/`; only the eight `test` jobs are required to merge |
-| Dependabot npm auto-merge | implemented | Patch or minor lockfile and `package.json` bumps only. Workflow pin changes stay open. |
+| CodeQL, dependency review, audit, zizmor, actionlint, coverage floor | implemented | `.github/workflows/ci.yml`; `ci-gate` needs every pull request job and is the one required check |
+| Dependabot npm auto-merge | implemented | Off until `AUTOMERGE_ENABLED` is `true`. Safe bumps merge after `ci-gate`; workflow pins need the automation GitHub App. |
 | 13 Agent Skills | implemented | structure validated by `verify` |
 | Install / uninstall adapters | implemented | hash-tracked, backup on conflict |
 | Claude Code, Cursor, Codex, Copilot hosts | adapter | not smoke-tested in live hosts |

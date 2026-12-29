@@ -107,7 +107,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test",
     "verify": "npm run build && node dist/cli.js verify",
-    "docs": "node scripts/build-docs.mjs",
+    "docs": "npm run build && node scripts/build-docs.mjs",
     "samples": "npm run build && node dist/cli.js audit fixtures/intentionally-broken-ui --format json,md,html,sarif --out samples/broken-ui && node dist/cli.js audit fixtures/good-ui --format json,md,html --out samples/good-ui && node scripts/sanitize-paths.mjs samples",
     "examples": "npm run build && node scripts/gen-rule-examples.mjs",
     "prepare": "npm run build",
@@ -128,7 +128,9 @@
     "check:licences": "node scripts/check-licences.mjs",
     "check:zizmor": "node scripts/check-zizmor.mjs",
     "security:settings": "node scripts/security-settings.mjs",
-    "check:delivery": "node scripts/check-delivery-rules.mjs"
+    "check:delivery": "node scripts/check-delivery-rules.mjs",
+    "bench": "npm run build && node bench/run.mjs",
+    "check:bench": "node scripts/check-bench.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
