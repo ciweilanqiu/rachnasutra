@@ -13,6 +13,10 @@
 
 **Quick links:** [Live docs](https://shahvatsalofficial.github.io/rachnasutra/) | [First 15 minutes](documents/rachnasutra/18-quick-tour.md) | [Real-world scenarios](documents/rachnasutra/19-real-world-scenarios.md) | [Documentation](documents/rachnasutra/00-overview.md) | [Validation](documents/rachnasutra/16-validation-and-benchmarks.md) | [Sample report](samples/broken-ui/latest.md) | [Test evidence](documents/rachnasutra/10-testing-and-evidence.md) | [Rules](documents/rachnasutra/06-audit-rules-reference.md) | [Legal and limits](documents/rachnasutra/09-legal-and-compliance.md)
 
+<!-- gen:site-menu -->
+**Live site:** [Home](https://shahvatsalofficial.github.io/rachnasutra/) · [Benchmarks](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html) · [Compare](https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html) · [Architecture](https://shahvatsalofficial.github.io/rachnasutra/03-architecture.html) · [FAQ](https://shahvatsalofficial.github.io/rachnasutra/14-faq-and-glossary.html) · [Trust and security](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html) · [Changelog](https://shahvatsalofficial.github.io/rachnasutra/34-changelog.html) · [Roadmap](https://shahvatsalofficial.github.io/rachnasutra/12-roadmap-and-status.html)
+<!-- /gen:site-menu -->
+
 RachnaSutra AI is an open-source **UI/UX design engineering and auditing agent**: 13 portable [Agent Skills](https://agentskills.io/specification) led by **RachnaSutra Prime**, plus a **keyless CLI** that audits front-end code for accessibility (WCAG 2.2 AA oriented), responsive design, design-system, content and performance risks. Reports come out as JSON, Markdown, accessible HTML and SARIF 2.1.0.
 
 > **No extra API key.** Inside a supported AI IDE, the skills use that IDE's own model. The CLI is deterministic, offline and read-only: no model, no network, no telemetry.
@@ -213,7 +217,7 @@ Scanned 2 file(s). 22 finding(s): 0 critical, 8 high, 8 medium, 5 low, 1 info.
 
 ## Documentation
 
-The full documentation set is live at <https://shahvatsalofficial.github.io/rachnasutra/>. The same pages are in [`documents/rachnasutra/`](documents/rachnasutra/00-overview.md) as Markdown and as a self-contained HTML site (`documents/rachnasutra/html/index.html` works offline, in light and dark themes, and on phones). A short Gujarati overview is in [README.gu.md](README.gu.md).
+The full documentation set is live at <https://shahvatsalofficial.github.io/rachnasutra/>. The same pages are in [`documents/rachnasutra/`](documents/rachnasutra/00-overview.md) as Markdown and as a self-contained HTML site (`documents/rachnasutra/html/index.html` works offline, in Auto, Light, Dark and Mix themes, and on phones). A short Gujarati overview is in [README.gu.md](README.gu.md).
 
 `rachnasutra history <dir>` writes `history.md`, `history.html`, `badge.json` and `history-summary.md` from saved JSON reports. The HTML page includes a count per rule. `--budget <n>` exits 1 when the latest report has more high or critical findings than `n`. It does not compare screenshots. A container for the static CLI is `Dockerfile` (`node:22-bookworm-slim`). It does not add a browser.
 
@@ -334,6 +338,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
 <details>
+<summary>How do I find my way around the docs site?</summary>
+
+Every page has the same menu at the top. On a phone, tap Site menu first. You can also search, or pick the Auto, Light, Dark or Mix theme. More: [overview](documents/rachnasutra/00-overview.md).
+
+</details>
+
+<details>
 <summary>What does the tool not do yet?</summary>
 
 We keep a list of known gaps. Each one says why it is missing and what you can do now. More: [known gaps](documents/rachnasutra/33-gaps-and-flows.md#known-gaps).
@@ -413,7 +424,7 @@ Yes. Add one step to a workflow in your own project. It installs a fixed release
 <details>
 <summary>Does the docs site track me?</summary>
 
-Only if you allow analytics. The docs site can count which pages people open. The command-line tool never tracks you. You can say no, or change later under Cookie settings. More: [privacy](PRIVACY.md).
+No. The docs site has no tracking and loads nothing from other sites. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own logs. More: [privacy](PRIVACY.md).
 
 </details>
 
@@ -539,7 +550,7 @@ No, not for the command line tool. The skills are different: they run inside an 
 <details>
 <summary>Does it send my code anywhere?</summary>
 
-The command line tool does not send your code and does not track you. The docs site can count visits only if you allow analytics. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](PRIVACY.md).
+The command line tool does not send your code and does not track you. The docs site does not track you either. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](PRIVACY.md).
 
 </details>
 

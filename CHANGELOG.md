@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- The docs site has one menu on every page (Home, Benchmarks, Compare, Architecture, FAQ, Trust and security, Changelog, Roadmap). The Changelog page is generated from `CHANGELOG.md`. A theme picker offers Auto, Light, Dark and Mix. The site loads no third-party scripts and has no tracking. The docs build fails on broken links or anchors, stale HTML and pages over 300 KB.
 - A site data pack: `data/gaps.json` lists known gaps with sources and issues, `flows/` holds five flow diagrams, `data/scenarios.json` lists use cases and `data/site/index.json` links them. README and the docs site show the same gaps and flows.
 - The architecture page now covers every module, data flow, trust boundaries, browser mode, the MCP server, the GitHub Action and the release pipeline. Rule, module and line counts are generated from the code.
 - `npm run compare` measures RachnaSutra, axe-core, Lighthouse and Pa11y on the same ACT cases and writes `bench/comparison.json` with a source and date for each value. The comparison page and README show where others are better and where RachnaSutra is better, using measured values only.
@@ -21,7 +22,6 @@ What changed for me: the GitHub Action now runs in any project.
 - GitHub Action: `uses: shahvatsalofficial/rachnasutra/action@v0.21.0` works in any project. New inputs `path` and `version`, and outputs `sarif-path` and `exit-code`.
 
 - npm Dependabot pull requests that only bump a patch or minor dependency, and whose required checks pass, are set to auto-merge. A GitHub Actions pin change stays open, because the workflow token cannot merge a workflow file. A major bump, a `0.x` minor bump, or any other file also stays open. The published package version is not changed by those merges.
-- The GitHub Pages docs site shows a plain-language consent bar. Allow analytics loads Google Tag Manager `GTM-5B9T9DKQ` and Google Analytics 4 `G-NCE7N2K8JZ`. No thanks keeps them off. The CLI still has no telemetry. Theme and the choice stay in local storage.
 - The validation page now leads with version 0.20.0. The planted-corpus result stays separate from the 0.2.0 ACT tables. ACT precision stays 71% and recall stays 65%. The axe comparison stays 92% / 83% against 81% / 73%. Open gaps stay listed: contrast recall 25%, focus recall 0%, `role="img"` on a div, no independent re-test.
 - The weekly corpus job no longer runs `npm install`. That command dropped Pinned-Dependencies from 9 to 8 on `4891608`. The job re-audits the planted pages with RachnaSutra and reprints the saved axe, Lighthouse and Pa11y columns. The floor stays 7.4. The 2026-12-14 result is unchanged. A local `node benchmarks/corpus-compare.mjs --live --write` still runs the other tools.
 

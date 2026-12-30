@@ -6,8 +6,9 @@ import { existsSync, mkdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { BrowserMissing, runBrowserAudit, serve } from '../dist/browser.js';
 import { HTML, at, list, main, read, unesc } from './lib/check.mjs';
+import { MENU, THEMES } from './site.mjs';
 
-export const PAGES = ['index.html', '00-overview.html', '03-architecture.html', '11-deployment-and-ci.html', '14-faq-and-glossary.html', '16-validation-and-benchmarks.html', '30-comparison.html', '33-gaps-and-flows.html'];
+export const PAGES = [...MENU.map(([, p]) => p), '00-overview.html', '11-deployment-and-ci.html', '33-gaps-and-flows.html'];
 export const WIDTHS = [390, 1440];
 
 /** Judge one rendered page. Pure, so a planted-bad result can be tested. */
@@ -22,13 +23,32 @@ export function judgePage(label, r) {
   return errors;
 }
 
+/** Judge the site menu as a visitor reaches it from home. */
+export function judgeMenu(label, r) {
+  const errors = [];
+  if (r.taps > 2) errors.push(`${label}: menu needs ${r.taps} taps`);
+  if (r.shown !== MENU.length) errors.push(`${label}: ${r.shown} of ${MENU.length} menu entries shown`);
+  if (r.clipped) errors.push(`${label}: ${r.clipped} menu entries off screen`);
+  if (r.overlap) errors.push(`${label}: menu overlaps the theme picker`);
+  return errors;
+}
+
+/** Judge one theme choice. */
+export function judgeTheme(label, choice, scheme, r) {
+  const want = choice === 'auto' ? scheme : choice;
+  const errors = [];
+  if (r.choice !== choice || r.theme !== want) errors.push(`${label}: ${choice} gave ${r.choice}/${r.theme}`);
+  if (r.stored !== (choice === 'auto' ? null : choice)) errors.push(`${label}: ${choice} stored ${r.stored}`);
+  if (r.overflow > 1) errors.push(`${label}: ${choice} is ${r.overflow}px wider than the viewport`);
+  for (const v of r.violations) errors.push(`${label}: ${choice} axe ${v}`);
+  return errors;
+}
+
 /** Local links in the built site that point at nothing. */
 export function brokenLinks(dir = HTML) {
   const errors = [];
   for (const f of list(dir).filter((x) => x.endsWith('.html') && !x.includes('/samples/'))) {
-    const text = read(f);
-    const end = text.indexOf('<script>window.__DOCS_INDEX__');
-    const html = end < 0 ? text : text.slice(0, end);
+    const html = read(f);
     for (const [, href] of html.matchAll(/(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
       const h = unesc(href);
       if (/^(https?:|mailto:|data:|\/\/)/.test(h)) continue;
@@ -69,9 +89,10 @@ main(import.meta.url, 'check-browser', async () => {
   const site = await serve(at(HTML));
   try {
     for (const width of WIDTHS) {
-      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
-      await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' });
+      await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { errors.push(`external request ${r.request().url()}`); return r.abort(); });
       const page = await context.newPage();
+      page.on('pageerror', (e) => errors.push(`${page.url()}: ${e.message}`));
       for (const name of PAGES) {
         await page.goto(new URL(name, site.url).href, { waitUntil: 'load' });
         const r = await page.evaluate(() => ({
@@ -91,12 +112,50 @@ main(import.meta.url, 'check-browser', async () => {
             }, theme);
             if (shown !== 3) errors.push(`${name}@${width}: ${shown} of 3 architecture diagrams shown in ${theme}`);
           }
-          await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+          await page.evaluate(() => { document.getElementById('theme').value = 'light'; document.getElementById('theme').dispatchEvent(new Event('change')); window.scrollTo(0, 0); });
         }
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         r.violations = axe.violations.map((v) => `${v.id} (${v.nodes[0]?.target.join(' ')})`);
         errors.push(...judgePage(`${name}@${width}`, r));
         await page.screenshot({ path: path.join(shots, `${name.replace('.html', '')}-${width}.png`) });
+      }
+      await page.goto(new URL('index.html', site.url).href, { waitUntil: 'load' });
+      const toggle = page.locator('.nav-btn');
+      let taps = 1;
+      if (await toggle.isVisible()) { await toggle.click(); taps++; }
+      const menu = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const links = [...document.querySelectorAll('#topnav a')].map((a) => a.getBoundingClientRect()).filter((b) => b.width > 0 && b.height > 0);
+        const t = document.getElementById('theme').getBoundingClientRect();
+        return {
+          shown: links.length,
+          clipped: links.filter((b) => b.left < -1 || b.right > vw + 1).length,
+          overlap: links.some((b) => b.left < t.right && b.right > t.left && b.top < t.bottom && b.bottom > t.top),
+        };
+      });
+      errors.push(...judgeMenu(`index.html@${width}`, { taps, ...menu }));
+      await page.screenshot({ path: path.join(shots, `menu-${width}.png`) });
+      await page.locator('#topnav a', { hasText: 'Changelog' }).click();
+      await page.waitForURL(/34-changelog\.html$/);
+
+      const name = 'index.html';
+      {
+        for (const [choice, scheme] of [...THEMES.map((t) => [t, 'light']), ['auto', 'dark']]) {
+          await page.emulateMedia({ colorScheme: scheme });
+          await page.selectOption('#theme', choice);
+          await page.reload({ waitUntil: 'load' });
+          const r = await page.evaluate(() => ({
+            choice: document.documentElement.getAttribute('data-theme-choice'),
+            theme: document.documentElement.getAttribute('data-theme'),
+            stored: localStorage.getItem('rs-theme'),
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          }));
+          const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+          r.violations = axe.violations.map((v) => `${v.id} (${v.nodes[0]?.target.join(' ')})`);
+          errors.push(...judgeTheme(`${name}@${width}`, choice, scheme, r));
+          await page.screenshot({ path: path.join(shots, `${name.replace('.html', '')}-${choice}-${scheme}-${width}.png`) });
+        }
+        await page.emulateMedia({ colorScheme: 'light' });
       }
       await context.close();
     }

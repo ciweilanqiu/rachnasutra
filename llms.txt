@@ -55,6 +55,7 @@
 - Also: vision, flow, canvas, motion, speed, content, convert
 
 ## Key facts
+- Docs site: one menu on every page, a changelog generated from CHANGELOG.md, and no tracking or third-party scripts.
 - data/site/index.json links the gaps, flows, use cases, FAQ, benchmark and comparison data.
 - Architecture: one static engine used by the CLI, browser mode, the MCP handler, the GitHub Action and the Agent Skills. Counts are generated from the code.
 - `npm run compare` measures axe-core, Lighthouse and Pa11y on shared ACT cases and writes bench/comparison.json.

@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### How do I find my way around the docs site?
+
+Every page has the same menu at the top. On a phone, tap Site menu first. You can also search, or pick the Auto, Light, Dark or Mix theme. More: [overview](00-overview.md).
+
 ### What does the tool not do yet?
 
 We keep a list of known gaps. Each one says why it is missing and what you can do now. More: [known gaps](33-gaps-and-flows.md#known-gaps).
@@ -50,7 +54,7 @@ Yes. Add one step to a workflow in your own project. It installs a fixed release
 
 ### Does the docs site track me?
 
-Only if you allow analytics. The docs site can count which pages people open. The command-line tool never tracks you. You can say no, or change later under Cookie settings. More: [privacy](../../PRIVACY.md).
+No. The docs site has no tracking and loads nothing from other sites. Your theme choice stays in your own browser. GitHub Pages, which hosts the site, keeps its own logs. More: [privacy](../../PRIVACY.md).
 
 ### What do other checkers catch on the sample pages?
 
@@ -122,7 +126,7 @@ No, not for the command line tool. The skills are different: they run inside an 
 
 ### Does it send my code anywhere?
 
-The command line tool does not send your code and does not track you. The docs site can count visits only if you allow analytics. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](../../PRIVACY.md).
+The command line tool does not send your code and does not track you. The docs site does not track you either. Browser mode loads the page you point it at, like any browser. If you use the skills, your AI provider sees what the assistant reads. More: [privacy](../../PRIVACY.md).
 
 ### Does it work without internet?
 

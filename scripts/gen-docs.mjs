@@ -6,6 +6,7 @@ import { blocks as compareBlocks, charts as compareCharts } from '../bench/compa
 import { COUNT_FILES, blocks as archBlocks, diagrams, facts, moduleMap, syncCount } from './architecture.mjs';
 import { build as buildFlows } from './build-flows.mjs';
 import { DOCS, fill, json, read, readJson, write } from './lib/check.mjs';
+import { CHANGELOG_PAGE, changelogPage, readmeMenu } from './site.mjs';
 import { INDEX, blocks as siteBlocks, index as siteIndex } from './site-data.mjs';
 
 // Pins for the copy-paste example. Kept apart from the workflows so a
@@ -75,4 +76,7 @@ export function generate() {
   for (const [f, b] of Object.entries(flows.files)) write(f, b);
   write(INDEX, json(siteIndex()));
   for (const [f, n, b] of siteBlocks({ gaps: readJson('data/gaps.json').gaps, scenarios: readJson('data/scenarios.json').scenarios, flows: flows.flows })) put(f, n, b);
+
+  write(CHANGELOG_PAGE, changelogPage(read('CHANGELOG.md')));
+  put('README.md', 'site-menu', `**Live site:** ${readmeMenu()}`);
 }
