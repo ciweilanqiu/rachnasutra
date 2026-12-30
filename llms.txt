@@ -55,6 +55,7 @@
 - Also: vision, flow, canvas, motion, speed, content, convert
 
 ## Key facts
+- Product page: https://shahvatsal.com/open-source/rachnasutra
 - Answers: 20 question pages, faq.json, the README FAQ and llms-full.txt share one answer-first source. Checked by npm run check:aeo.
 - Repository: About text, topics and homepage are in docs/seo/repo-metadata.json. The social preview is docs/brand/social-preview.png.
 - SEO: unique page titles, sitemap, 404 page, structured data and a share card per docs page. Checked by npm run check:seo.
@@ -84,3 +85,5 @@
 - Benchmark: Measured on version 0.21.0, 2026-12-30, commit ac38226044e9d265b94f9dcb9d687f2fdd72f2b5. Seen W3C ACT cases 70% / 73% precision / recall; held-out cases 67% / 55%; axe-core 94% / 89% against 77% / 73% on shared cases.
 - Audited on 12 public repositories; results and weaknesses are published in benchmarks/results/.
 - AI IDE skill loading has not yet been verified in live hosts.
+
+- Product page: [RachnaSutra product page](https://shahvatsal.com/open-source/rachnasutra)

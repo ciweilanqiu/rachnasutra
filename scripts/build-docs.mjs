@@ -11,6 +11,8 @@ import { check as checkSeo } from './check-seo.mjs';
 import { cardName, familyLinks, jsonLd, pageDesc, pageTitle, shareCard } from './seo.mjs';
 import { questions } from './aeo.mjs';
 import { check as checkAeo } from './check-aeo.mjs';
+import { check as checkProduct } from './check-product-page.mjs';
+import { PRODUCT_LINK, PRODUCT_PAGE } from './product-page.mjs';
 
 await generate();
 
@@ -140,7 +142,7 @@ ${body}
 <div class="foot-brand"><a class="brand" href="index.html" aria-label="RachnaSutra AI"><img class="logo logo-light" src="images/logo.svg" alt="" width="32" height="32"><img class="logo logo-dark" src="images/logo-mark-on-dark.svg" alt="" width="32" height="32"><span>RachnaSutra <b>AI</b></span></a><p>Find, fix and prove UI and accessibility problems. Open source, offline, no API key.</p></div>
 <div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">First 15 minutes</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
-<div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="${PRODUCT_PAGE}" rel="noopener">${PRODUCT_LINK}</a></li></ul></div>
 <div><h2>Sutra family</h2><ul>${familyLinks()}</ul></div>
 </div>
 <div class="foot-base">RachnaSutra AI ${esc(pkg.version)} &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="${REPO}/blob/main/${d.file === '34-changelog.md' ? 'CHANGELOG.md' : `documents/rachnasutra/${d.file}`}" rel="noopener">Edit this page on GitHub</a></div>
@@ -220,7 +222,7 @@ for (const name of ['google-site-verification.html', 'BingSiteAuth.xml', 'indexn
 }
 const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`), ...questions().map((q) => `${SITE}/q-${q.id}.html`)];
 writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-const problems = [...checkSite(), ...checkSeo(), ...checkAeo()];
+const problems = [...checkSite(), ...checkSeo(), ...checkAeo(), ...checkProduct()];
 if (problems.length) {
   for (const p of problems) console.error(`docs: ${p}`);
   process.exit(1);
