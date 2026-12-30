@@ -55,6 +55,7 @@
 - Also: vision, flow, canvas, motion, speed, content, convert
 
 ## Key facts
+- Repository: About text, topics and homepage are in docs/seo/repo-metadata.json. The social preview is docs/brand/social-preview.png.
 - SEO: unique page titles, sitemap, 404 page, structured data and a share card per docs page. Checked by npm run check:seo.
 - Docs site: one menu on every page, a changelog generated from CHANGELOG.md, and no tracking or third-party scripts.
 - data/site/index.json links the gaps, flows, use cases, FAQ, benchmark and comparison data.

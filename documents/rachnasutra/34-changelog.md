@@ -8,6 +8,7 @@ All notable changes follow [Semantic Versioning](https://semver.org/). Report sc
 
 What changed for me: the GitHub Action now runs in any project.
 
+- GitHub About text, homepage and topics are stored in `docs/seo/repo-metadata.json`. The README opens with what the tool is, who it is for, and what you get. A 1280x640 social preview is in `docs/brand/`. A release stops when its notes lack a What changed for me line.
 - Docs pages now have unique titles and descriptions, a canonical URL, SoftwareApplication and BreadcrumbList data, and a share card per page. `npm run check:seo` checks the built site. A 404 page, sitemap and robots file are generated. Search verification files are copied when present. IndexNow and Lighthouse stay report only.
 - The docs site has one menu on every page (Home, Benchmarks, Compare, Architecture, FAQ, Trust and security, Changelog, Roadmap). The Changelog page is generated from `CHANGELOG.md`. A theme picker offers Auto, Light, Dark and Mix. The site loads no third-party scripts and has no tracking. The docs build fails on broken links or anchors, stale HTML and pages over 300 KB.
 - A site data pack: `data/gaps.json` lists known gaps with sources and issues, `flows/` holds five flow diagrams, `data/scenarios.json` lists use cases and `data/site/index.json` links them. README and the docs site show the same gaps and flows.

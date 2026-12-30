@@ -37,7 +37,8 @@ export function checkPage(name, html, seen) {
   for (const key of ['og:title', 'og:description', 'og:image', 'og:url']) if (!meta(html, key)) errors.push(`${name}: missing ${key}`);
   if (!/<meta name="twitter:card"/.test(html)) errors.push(`${name}: missing twitter card`);
   const image = meta(html, 'og:image');
-  if (image && image !== `${SITE}/${cardName(name)}`) errors.push(`${name}: share image is not the page card`);
+  const wantImage = name === 'index.html' ? `${SITE}/images/social-preview.png` : `${SITE}/${cardName(name)}`;
+  if (image && image !== wantImage) errors.push(`${name}: share image is not the page card`);
   let data;
   try { data = JSON.parse(tag(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/)); } catch { errors.push(`${name}: JSON-LD is not JSON`); }
   const graph = data?.['@graph'] ?? [];

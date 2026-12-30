@@ -4,6 +4,10 @@ Short answers. Each one links to a page with more detail. New to a word? See the
 
 ## Frequently asked questions
 
+### What does the GitHub page say this tool is?
+
+The About line says it is an offline UI/UX audit and accessibility audit. The README starts with the same answer, then shows a sample report and the one-line command. More: [README](../../README.md).
+
 ### Where is the docs site listed for search?
 
 Each docs page has its own title, description and share card. The sitemap lists every real page. Search tools can read the same facts from the page. More: [overview](00-overview.md).

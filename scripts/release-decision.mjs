@@ -34,7 +34,9 @@ export function decide(f) {
   if (f.ref?.startsWith('refs/tags/')) {
     if (f.ref !== `refs/tags/v${v}`) errors.push(`stop: tag ${f.ref.slice(10)} does not match ${v}`);
   } else if (f.ref !== 'refs/heads/main') errors.push(`stop: run from ${f.ref ?? 'an unknown ref'}, expected main or v${v}`);
-  if (typeof f.changelog !== 'string' || !changelogSection(f.changelog, v)) errors.push(`stop: CHANGELOG.md has no ${v} section`);
+  const notes = typeof f.changelog === 'string' ? changelogSection(f.changelog, v) : null;
+  if (!notes) errors.push(`stop: CHANGELOG.md has no ${v} section`);
+  else if (!/^What changed for me:/m.test(notes)) errors.push('stop: release notes miss What changed for me');
   if (f.published !== false) errors.push(f.published === true ? `stop: ${v} is already on npm` : 'stop: npm state unknown');
   return errors;
 }

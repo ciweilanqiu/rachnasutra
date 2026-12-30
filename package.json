@@ -137,7 +137,9 @@
     "flows": "node scripts/build-flows.mjs",
     "check:site-data": "node scripts/check-site-data.mjs",
     "check:site": "node scripts/check-site.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:repo-metadata": "node scripts/check-repo-metadata.mjs",
+    "repo-metadata:apply": "node scripts/apply-repo-metadata.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

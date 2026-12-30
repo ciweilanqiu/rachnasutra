@@ -30,7 +30,7 @@ test('release decision publishes only the clean case', () => {
 
 test('auto release tags a new version once', () => {
   const clean = readJson(fx('clean'));
-  assert.deepEqual(releasePlan(clean, false), { action: 'release', tag: 'v0.21.0', notes: '- A change.' });
+  assert.deepEqual(releasePlan(clean, false), { action: 'release', tag: 'v0.21.0', notes: 'What changed for me: the audit report now names the file and line.\n\n- A change.' });
   assert.equal(releasePlan(clean, true).action, 'stop');
   assert.equal(releasePlan(readJson(fx('existing-version')), true).action, 'none');
   assert.equal(releasePlan(readJson(fx('red-gate')), false).action, 'stop');

@@ -1,6 +1,6 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg"><img src="assets/logo-horizontal-light.svg" width="360" alt="RachnaSutra AI logo"></picture></p>
 
-# RachnaSutra AI - UI/UX Audit & Accessibility Agent for Claude Code, Cursor, Codex, Copilot & Gemini CLI
+# RachnaSutra AI: UI/UX audit and accessibility audit
 
 **Design Beautifully. Audit Precisely. Deliver Delight.**
 
@@ -17,7 +17,21 @@
 **Live site:** [Home](https://shahvatsalofficial.github.io/rachnasutra/) · [Benchmarks](https://shahvatsalofficial.github.io/rachnasutra/16-validation-and-benchmarks.html) · [Compare](https://shahvatsalofficial.github.io/rachnasutra/30-comparison.html) · [Architecture](https://shahvatsalofficial.github.io/rachnasutra/03-architecture.html) · [FAQ](https://shahvatsalofficial.github.io/rachnasutra/14-faq-and-glossary.html) · [Trust and security](https://shahvatsalofficial.github.io/rachnasutra/08-security-and-privacy.html) · [Changelog](https://shahvatsalofficial.github.io/rachnasutra/34-changelog.html) · [Roadmap](https://shahvatsalofficial.github.io/rachnasutra/12-roadmap-and-status.html)
 <!-- /gen:site-menu -->
 
-RachnaSutra AI is an open-source **UI/UX design engineering and auditing agent**: 13 portable [Agent Skills](https://agentskills.io/specification) led by **RachnaSutra Prime**, plus a **keyless CLI** that audits front-end code for accessibility (WCAG 2.2 AA oriented), responsive design, design-system, content and performance risks. Reports come out as JSON, Markdown, accessible HTML and SARIF 2.1.0.
+RachnaSutra AI is an offline UI/UX audit and accessibility audit for front-end teams. You get a report with the file, the line and the fix, plus a CI gate that fails only on confirmed problems.
+
+![Sample audit report](https://shahvatsalofficial.github.io/rachnasutra/images/report-desktop.png)
+
+Install and run, in one line: `npx rachnasutra audit .`
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Benchmarks](#benchmarks)
+- [Compare](#compare)
+- [Documentation](#documentation)
+- [Use in CI](#use-in-ci)
+- [FAQ](#faq)
+- [License](#license)
 
 > **No extra API key.** Inside a supported AI IDE, the skills use that IDE's own model. The CLI is deterministic, offline and read-only: no model, no network, no telemetry.
 
@@ -336,6 +350,13 @@ Before anything is published, `scripts/release-decision.mjs` checks that the com
 Short answers in plain words. Tap a question. See also the [glossary](documents/rachnasutra/25-glossary.md), [guides by role](documents/rachnasutra/23-role-guides.md), [first 15 minutes](documents/rachnasutra/18-quick-tour.md) and [troubleshooting](documents/rachnasutra/24-troubleshooting.md).
 
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
+
+<details>
+<summary>What does the GitHub page say this tool is?</summary>
+
+The About line says it is an offline UI/UX audit and accessibility audit. The README starts with the same answer, then shows a sample report and the one-line command. More: [README](README.md).
+
+</details>
 
 <details>
 <summary>Where is the docs site listed for search?</summary>

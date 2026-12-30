@@ -1,5 +1,9 @@
 [
   {
+    "question": "What does the GitHub page say this tool is?",
+    "answer": "The About line says it is an offline UI/UX audit and accessibility audit. The README starts with the same answer, then shows a sample report and the one-line command. More: [README](https://github.com/shahvatsalofficial/rachnasutra/blob/main/README.md)."
+  },
+  {
     "question": "Where is the docs site listed for search?",
     "answer": "Each docs page has its own title, description and share card. The sitemap lists every real page. Search tools can read the same facts from the page. More: [overview](https://shahvatsalofficial.github.io/rachnasutra/00-overview.html)."
   },

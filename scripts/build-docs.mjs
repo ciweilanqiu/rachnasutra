@@ -108,7 +108,7 @@ ${toc}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${d.home ? 'website' : 'article'}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/${card}">
+<meta property="og:image" content="${d.home ? `${SITE}/images/social-preview.png` : `${SITE}/${card}`}">
 <meta property="og:image:alt" content="${esc(title)}">
 <meta name="twitter:image" content="${SITE}/${card}">
 <meta name="twitter:card" content="summary_large_image">
