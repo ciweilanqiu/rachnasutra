@@ -7,6 +7,8 @@ import { generate } from './gen-docs.mjs';
 import { esc, renderPage, stripMarkers } from './lib/markdown.mjs';
 import { MENU as TOPNAV, THEMES } from './site.mjs';
 import { check as checkSite } from './check-site.mjs';
+import { check as checkSeo } from './check-seo.mjs';
+import { cardName, familyLinks, jsonLd, pageDesc, pageTitle, shareCard } from './seo.mjs';
 
 await generate();
 
@@ -71,8 +73,10 @@ function page(d, idx) {
   const navItem = (x) => `<li><a href="${x.out}"${x === d ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`;
   const nav = `<li><a href="index.html"${d.home ? ' aria-current="page"' : ''}>Home</a></li>${groups.map((g) => `<li class="grp"><span>${esc(g.name)}</span><ol>${g.items.map(navItem).join('')}</ol></li>`).join('')}`;
   const toc = d.toc.length ? `<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>${d.toc.map((t) => `<li class="l${t.level}"><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ul></nav>` : '';
-  const title = d.title.includes('RachnaSutra') ? d.title : `${d.title} - RachnaSutra AI`;
+  const title = pageTitle(d);
+  const desc = pageDesc(d);
   const url = d.home ? `${SITE}/` : `${SITE}/${d.out}`;
+  const card = cardName(d.out);
   const topnav = TOPNAV.map(([l, h]) => `<a href="${h}"${h === d.out ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   const pager = d.home ? '' : `<nav class="pager" aria-label="Previous and next">
 ${prev ? `<a class="prev" href="${prev.out}"><span>Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
@@ -98,13 +102,15 @@ ${toc}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>${THEME_INIT}</script>
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(d.desc)}">
+<meta name="description" content="${esc(desc)}">
 <meta name="author" content="Vatsal Shah">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(d.desc)}">
+<meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${d.home ? 'website' : 'article'}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/images/social-card.png">
+<meta property="og:image" content="${SITE}/${card}">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:image" content="${SITE}/${card}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -112,7 +118,7 @@ ${toc}
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="color-scheme" content="light dark">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(jsonLd(d, d.html, url))}</script>
 <link rel="stylesheet" href="docs.css">
 </head>
 <body class="${d.home ? 'is-home' : ''}">
@@ -133,6 +139,7 @@ ${body}
 <div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">First 15 minutes</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="${REPO}" rel="noopener">GitHub</a></li><li><a href="${REPO}/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>
+<div><h2>Sutra family</h2><ul>${familyLinks()}</ul></div>
 </div>
 <div class="foot-base">RachnaSutra AI ${esc(pkg.version)} &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="${REPO}/blob/main/${d.file === '34-changelog.md' ? 'CHANGELOG.md' : `documents/rachnasutra/${d.file}`}" rel="noopener">Edit this page on GitHub</a></div>
 </footer>
@@ -148,9 +155,13 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(outDir, 'docs.css'), CSS);
 writeFileSync(path.join(outDir, 'docs.js'), JS);
 writeFileSync(path.join(outDir, 'search-index.js'), `window.__DOCS_INDEX__=${JSON.stringify(searchIndex)};\n`);
-docs.forEach((d, i) => writeFileSync(path.join(outDir, d.out), page(d, i)));
-// index.html is the hand-written home page when present, else the first document
-writeFileSync(path.join(outDir, 'index.html'), home ? page(home, -1) : page(docs[0], 0));
+mkdirSync(path.join(outDir, 'images', 'og'), { recursive: true });
+const built = [...docs, ...(home ? [home] : [])];
+for (const d of built) {
+  const html = page(d, d.home ? -1 : docs.indexOf(d));
+  writeFileSync(path.join(outDir, d.out), html);
+  writeFileSync(path.join(outDir, cardName(d.out)), shareCard(pageTitle(d), pageDesc(d)));
+}
 for (const dir of ['diagrams', 'images']) {
   const src = path.join(srcDir, dir);
   if (!existsSync(src)) continue;
@@ -189,9 +200,15 @@ const nextReadme = withFaq(readme.replace(/\r\n/g, '\n'), faq);
 if (nextReadme !== readme.replace(/\r\n/g, '\n')) writeFileSync(readmePath, nextReadme);
 writeFileSync(path.join(outDir, '.nojekyll'), '');
 writeFileSync(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+const missing = { file: '404.md', out: '404.html', home: false, group: 'Docs', title: 'Page not found', desc: 'This docs address does not exist. Use the menu to open Home, Benchmarks, Compare, Architecture, FAQ, Trust and security, Changelog or Roadmap.', html: '<h1 id="page-not-found">Page not found</h1>\n<p>This address is not a docs page. Open <a href="index.html">Home</a> or use the menu.</p>', toc: [], text: 'Page not found' };
+writeFileSync(path.join(outDir, '404.html'), page(missing, 0).replace('<meta name="color-scheme"', '<meta name="robots" content="noindex">\n<meta name="color-scheme"'));
+for (const name of ['google-site-verification.html', 'BingSiteAuth.xml', 'indexnow-key.txt']) {
+  const src = path.join(root, 'docs', 'seo', name);
+  if (existsSync(src)) copyFileSync(src, path.join(outDir, name));
+}
 const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`)];
 writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-const problems = checkSite();
+const problems = [...checkSite(), ...checkSeo()];
 if (problems.length) {
   for (const p of problems) console.error(`docs: ${p}`);
   process.exit(1);

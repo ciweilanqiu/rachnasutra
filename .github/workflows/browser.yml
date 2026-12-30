@@ -34,6 +34,10 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - run: npm run docs
+      - name: Lighthouse on the local docs home, report only
+        continue-on-error: true
+        run: node scripts/lib/report.mjs lighthouse-docs scripts/lighthouse-docs.mjs
       - name: Broken page must produce a screenshot and axe findings
         run: |
           node dist/cli.js audit fixtures/intentionally-broken-ui --mode browser --format json --out rachnasutra-reports

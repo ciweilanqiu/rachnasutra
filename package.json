@@ -136,7 +136,8 @@
     "check:architecture": "node scripts/check-architecture.mjs",
     "flows": "node scripts/build-flows.mjs",
     "check:site-data": "node scripts/check-site-data.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

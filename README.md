@@ -338,6 +338,13 @@ Short answers in plain words. Tap a question. See also the [glossary](documents/
 <!-- faq:start (generated from documents/rachnasutra/14-faq-and-glossary.md by npm run docs) -->
 
 <details>
+<summary>Where is the docs site listed for search?</summary>
+
+Each docs page has its own title, description and share card. The sitemap lists every real page. Search tools can read the same facts from the page. More: [overview](documents/rachnasutra/00-overview.md).
+
+</details>
+
+<details>
 <summary>How do I find my way around the docs site?</summary>
 
 Every page has the same menu at the top. On a phone, tap Site menu first. You can also search, or pick the Auto, Light, Dark or Mix theme. More: [overview](documents/rachnasutra/00-overview.md).

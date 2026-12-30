@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('rs-theme')}catch(e){}var c=(t==='light'||t==='dark'||t==='mix')?t:'auto';r.setAttribute('data-theme-choice',c);r.setAttribute('data-theme',c==='auto'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):c)})()</script>
-<title>RachnaSutra AI: UI/UX audit and accessibility agent skills for Claude Code, Cursor, Codex, Copilot and Gemini CLI</title>
-<meta name="description" content="Open-source UI/UX and accessibility auditor. One command writes Markdown, HTML and JSON reports with file and line evidence, a fix-and-verify loop, a CI gate, and 13 agent skills. No API key, no telemetry.">
+<title>RachnaSutra AI: UI/UX and accessibility audit</title>
+<meta name="description" content="Free offline UI/UX audit and accessibility audit for front-end code. WCAG-oriented rules, file and line evidence, and a CI gate. No API key.">
 <meta name="author" content="Vatsal Shah">
-<meta property="og:title" content="RachnaSutra AI: UI/UX audit and accessibility agent skills for Claude Code, Cursor, Codex, Copilot and Gemini CLI">
-<meta property="og:description" content="Open-source UI/UX and accessibility auditor. One command writes Markdown, HTML and JSON reports with file and line evidence, a fix-and-verify loop, a CI gate, and 13 agent skills. No API key, no telemetry.">
+<meta property="og:title" content="RachnaSutra AI: UI/UX and accessibility audit">
+<meta property="og:description" content="Free offline UI/UX audit and accessibility audit for front-end code. WCAG-oriented rules, file and line evidence, and a CI gate. No API key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shahvatsalofficial.github.io/rachnasutra/">
-<meta property="og:image" content="https://shahvatsalofficial.github.io/rachnasutra/images/social-card.png">
+<meta property="og:image" content="https://shahvatsalofficial.github.io/rachnasutra/images/og/index.svg">
+<meta property="og:image:alt" content="RachnaSutra AI: UI/UX and accessibility audit">
+<meta name="twitter:image" content="https://shahvatsalofficial.github.io/rachnasutra/images/og/index.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shahvatsalofficial.github.io/rachnasutra/">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -19,7 +21,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="color-scheme" content="light dark">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RachnaSutra AI","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Open-source UI/UX and accessibility auditor. One command writes Markdown, HTML and JSON reports with file and line evidence, a fix-and-verify loop, a CI gate, and 13 agent skills. No API key, no telemetry.","author":{"@type":"Person","name":"Vatsal Shah","url":"https://shahvatsal.com"},"inLanguage":"en","license":"https://www.apache.org/licenses/LICENSE-2.0"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"RachnaSutra AI","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://github.com/shahvatsalofficial/rachnasutra","url":"https://shahvatsalofficial.github.io/rachnasutra/","author":{"@type":"Person","name":"Vatsal Shah","url":"https://shahvatsal.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shahvatsalofficial.github.io/rachnasutra/"}]}]}</script>
 <link rel="stylesheet" href="docs.css">
 </head>
 <body class="is-home">
@@ -107,6 +109,17 @@
 <figure class="shot"><a href="diagrams/chart-vs-axe.svg" class="zoom" aria-label="Enlarge: RachnaSutra and axe-core precision and recall"><img class="t-light" src="diagrams/chart-vs-axe.light.svg" alt="Bar chart comparing RachnaSutra and axe-core precision and recall on shared ACT rules" loading="lazy"><img class="t-dark" src="diagrams/chart-vs-axe.dark.svg" alt="Bar chart comparing RachnaSutra and axe-core precision and recall on shared ACT rules" loading="lazy"></a><figcaption>Real benchmark data, weaknesses included. <a href="16-validation-and-benchmarks.html">Read the full validation</a>.</figcaption><span class="hint">Tap to enlarge</span></figure>
 </div>
 
+<div class="section" id="answers">
+<h2>Answers in two taps</h2>
+<p class="sub">Does it work, how does it compare, how does it work, and can you trust it.</p>
+<div class="grid3">
+<a class="feature" href="16-validation-and-benchmarks.html"><h3>Benchmarks</h3><p>Measured precision and recall on pinned cases.</p></a>
+<a class="feature" href="30-comparison.html"><h3>Compare</h3><p>Where RachnaSutra and other tools each do better.</p></a>
+<a class="feature" href="03-architecture.html"><h3>Architecture</h3><p>What runs on your machine and what does not.</p></a>
+<a class="feature" href="14-faq-and-glossary.html"><h3>FAQ</h3><p>Plain answers, including what the tool does not check.</p></a>
+</div>
+</div>
+
 <div class="section" id="start">
 <h2>Start in 30 seconds</h2>
 <ol class="steps">
@@ -135,6 +148,7 @@
 <div><h2>Learn</h2><ul><li><a href="18-quick-tour.html">First 15 minutes</a></li><li><a href="19-real-world-scenarios.html">Scenarios</a></li><li><a href="05-user-guide.html">User guide</a></li><li><a href="14-faq-and-glossary.html">FAQ</a></li></ul></div>
 <div><h2>Reference</h2><ul><li><a href="06-audit-rules-reference.html">Audit rules</a></li><li><a href="07-skills-and-agents.html">Agent skills</a></li><li><a href="16-validation-and-benchmarks.html">Validation</a></li><li><a href="09-legal-and-compliance.html">Legal</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="https://github.com/shahvatsalofficial/rachnasutra" rel="noopener">GitHub</a></li><li><a href="https://github.com/shahvatsalofficial/rachnasutra/releases" rel="noopener">Releases</a></li><li><a href="https://www.npmjs.com/package/rachnasutra" rel="noopener">npm</a></li><li><a href="https://shahvatsal.com" rel="noopener">shahvatsal.com</a></li></ul></div>
+<div><h2>Sutra family</h2><ul><li><a href="https://github.com/shahvatsalofficial/accesssutra-ai" rel="noopener">AccessSutra</a></li><li><a href="https://github.com/shahvatsalofficial/evalsutra" rel="noopener">EvalSutra</a></li><li><a href="https://github.com/shahvatsalofficial/intentsutra-ai" rel="noopener">IntentSutra</a></li><li><a href="https://github.com/shahvatsalofficial/governsutra-ai" rel="noopener">GovernSutra</a></li></ul></div>
 </div>
 <div class="foot-base">RachnaSutra AI 0.21.0 &middot; Created by <a href="https://shahvatsal.com" rel="noopener">Vatsal Shah</a> &middot; Apache-2.0 &middot; <a href="https://github.com/shahvatsalofficial/rachnasutra/blob/main/documents/rachnasutra/home.html" rel="noopener">Edit this page on GitHub</a></div>
 </footer>

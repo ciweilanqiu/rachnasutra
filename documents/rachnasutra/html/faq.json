@@ -1,5 +1,9 @@
 [
   {
+    "question": "Where is the docs site listed for search?",
+    "answer": "Each docs page has its own title, description and share card. The sitemap lists every real page. Search tools can read the same facts from the page. More: [overview](https://shahvatsalofficial.github.io/rachnasutra/00-overview.html)."
+  },
+  {
     "question": "How do I find my way around the docs site?",
     "answer": "Every page has the same menu at the top. On a phone, tap Site menu first. You can also search, or pick the Auto, Light, Dark or Mix theme. More: [overview](https://shahvatsalofficial.github.io/rachnasutra/00-overview.html)."
   },
