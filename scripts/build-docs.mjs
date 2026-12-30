@@ -9,6 +9,8 @@ import { MENU as TOPNAV, THEMES } from './site.mjs';
 import { check as checkSite } from './check-site.mjs';
 import { check as checkSeo } from './check-seo.mjs';
 import { cardName, familyLinks, jsonLd, pageDesc, pageTitle, shareCard } from './seo.mjs';
+import { questions } from './aeo.mjs';
+import { check as checkAeo } from './check-aeo.mjs';
 
 await generate();
 
@@ -192,8 +194,18 @@ if (existsSync(samplesSrc)) {
     for (const f of readdirSync(path.join(samplesSrc, d))) copyFileSync(path.join(samplesSrc, d, f), path.join(outDir, 'samples', d, f));
   }
 }
-const faq = parseFaq(readFileSync(path.join(srcDir, '14-faq-and-glossary.md'), 'utf8'));
+const faq = questions().map((q) => ({ question: q.question, answer: `${q.answer} ${q.detail} More: [${q.source}](${q.source.replace('.html', '.md')}).` }));
 writeFileSync(path.join(outDir, 'faq.json'), `${JSON.stringify(faqJson(faq, SITE, REPO), null, 2)}\n`);
+const compare = JSON.parse(readFileSync(path.join(root, 'bench', 'comparison.json'), 'utf8'));
+for (const q of questions()) {
+  const rows = q.compare ? compare.tools.filter((tool) => tool.metrics?.precision?.measured).map((tool) => `<tr><th scope="row">${tool.name}</th><td>${Math.round(tool.metrics.precision.value * 1000) / 10}%</td><td>${Math.round(tool.metrics.recall.value * 1000) / 10}%</td></tr>`).join('') : '';
+  const table = rows ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Measured scores"><table><thead><tr><th scope="col">Tool</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead><tbody>${rows}</tbody></table></div>` : '';
+  const html = `<h1 id="${q.id}">${q.question}</h1>\n<p>${q.answer}</p>\n<p>${q.detail}</p>\n${table}\n<p><a href="${q.source}">Source page</a></p>\n<details id="answer" class="faq-item"><summary>${q.question}</summary><div class="faq-a"><div><p>${q.answer}</p></div></div></details>`;
+  const doc = { file: `q-${q.id}.md`, out: `q-${q.id}.html`, home: false, group: 'Questions', title: q.question, desc: q.answer.slice(0, 150), html, toc: [], text: q.answer };
+  writeFileSync(path.join(outDir, doc.out), page(doc, 0));
+  writeFileSync(path.join(outDir, cardName(doc.out)), shareCard(pageTitle(doc), pageDesc(doc)));
+}
+writeFileSync(path.join(outDir, 'llms-full.txt'), ['# RachnaSutra AI', '', ...questions().flatMap((q) => [`## ${q.question}`, '', q.answer, '', q.detail, ''])].join('\n'));
 const readmePath = path.join(root, 'README.md');
 const readme = readFileSync(readmePath, 'utf8');
 const nextReadme = withFaq(readme.replace(/\r\n/g, '\n'), faq);
@@ -206,9 +218,9 @@ for (const name of ['google-site-verification.html', 'BingSiteAuth.xml', 'indexn
   const src = path.join(root, 'docs', 'seo', name);
   if (existsSync(src)) copyFileSync(src, path.join(outDir, name));
 }
-const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`)];
+const urls = [`${SITE}/`, ...docs.map((d) => `${SITE}/${d.out}`), ...questions().map((q) => `${SITE}/q-${q.id}.html`)];
 writeFileSync(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-const problems = [...checkSite(), ...checkSeo()];
+const problems = [...checkSite(), ...checkSeo(), ...checkAeo()];
 if (problems.length) {
   for (const p of problems) console.error(`docs: ${p}`);
   process.exit(1);

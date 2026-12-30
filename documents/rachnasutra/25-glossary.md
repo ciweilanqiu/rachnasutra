@@ -5,6 +5,9 @@ Each word in one plain sentence, with an example.
 | Word | Meaning | Example |
 |---|---|---|
 | Accessibility | Making a page usable by people with disabilities | A blind user can buy a ticket |
+| UI | User interface, the screens and controls a person uses | A button and a form are part of the UI |
+| UX | User experience, how easy and clear the product is to use | A confusing checkout is a UX problem |
+| README | The front page of a repository, written for people who just arrived | This project README starts with the install command |
 | WCAG | Web Content Accessibility Guidelines, the main web accessibility standard | This project uses version 2.2, level AA, as a reference |
 | Success criterion | One numbered rule inside WCAG | 1.4.3 Contrast (Minimum) |
 | ARIA | Extra HTML attributes that tell assistive tools what something is | `aria-label="Close"` on an icon button |

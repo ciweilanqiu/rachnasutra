@@ -139,7 +139,8 @@
     "check:site": "node scripts/check-site.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:repo-metadata": "node scripts/check-repo-metadata.mjs",
-    "repo-metadata:apply": "node scripts/apply-repo-metadata.mjs"
+    "repo-metadata:apply": "node scripts/apply-repo-metadata.mjs",
+    "check:aeo": "node scripts/check-aeo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
